@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practice Reading&amp;Listening AA | Aptis Advanced</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+  }
+  .drag-item {
+    touch-action: manipulation;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .drag-item.dragging {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  .drop-zone.drag-over {
+    border-color: #4f46e5 !important;
+    background-color: #eef2ff !important;
+  }
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- Top Branded Header -->
+<header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
+  <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center font-extrabold text-lg tracking-tight shadow-inner">
+        AA
+      </div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">Practice Reading&amp;Listening AA</h1>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-950/90 text-indigo-300 border border-indigo-700/60">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            practice-reading-listening-aa.app
+          </span>
+        </div>
+        <p class="text-xs text-slate-400 hidden sm:block">Aptis Advanced Exam Preparation • Complete Interactive Bank</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button onclick="downloadStandaloneHTML()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition" title="Download standalone HTML file to share or run offline">
+        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+        Export Offline HTML
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar: READING vs LISTENING vs GRAMMAR & VOCABULARY -->
+  <div class="bg-slate-800/95 border-t border-slate-700/80">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <!-- Primary Section Switch -->
+      <div class="flex flex-wrap gap-2">
+        <button id="navReadingBtn" onclick="switchSection('READING')" class="px-4 py-1.5 rounded-lg text-sm font-bold tracking-wide transition bg-indigo-600 text-white shadow">
+          READING
+        </button>
+        <button id="navListeningBtn" onclick="switchSection('LISTENING')" class="px-4 py-1.5 rounded-lg text-sm font-bold tracking-wide transition text-slate-300 hover:bg-slate-700 hover:text-white">
+          LISTENING
+        </button>
+        <button id="navGrammarBtn" onclick="switchSection('GRAMMAR')" class="px-4 py-1.5 rounded-lg text-sm font-bold tracking-wide transition text-slate-300 hover:bg-slate-700 hover:text-white">
+          GRAMMAR &amp; VOCABULARY
+        </button>
+      </div>
+
+      <!-- Sub-part Navigation Pills -->
+      <div id="subNavContainer" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Main Workspace -->
+<main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+  <!-- Control Toolbar Card -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 mb-5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span id="partBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">READING • PART 1</span>
+          <span id="counterBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">Topic 1 / 7</span>
+        </div>
+        <h2 id="partHeading" class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">Part 1: Moving to another city to life</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div id="topicSelectorWrapper" class="flex items-center gap-2 flex-1 sm:flex-initial">
+          <label for="topicSelect" class="text-xs font-semibold text-slate-500 uppercase hidden sm:inline">Topic:</label>
+          <select id="topicSelect" onchange="handleTopicChange(this.value)" class="w-full sm:w-64 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </select>
+        </div>
+
+        <button onclick="prevItem()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition" title="Previous">
+          &larr; Prev
+        </button>
+        <button onclick="nextItem()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition" title="Next">
+          Next &rarr;
+        </button>
+        <button onclick="shuffleResetCurrent()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold transition inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Shuffle / Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Mode Toggle Banner (Only visible for Reading Part 3 & Part 4) -->
+    <div id="dualModeBar" class="hidden mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Practice Format:</span>
+      <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+        <button id="modeChainBtn" onclick="setDualMode('chain')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm">
+          Mode 1: Chain (1. ... - 2. ... - 3. ...)
+        </button>
+        <button id="modeReorderBtn" onclick="setDualMode('reorder')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900">
+          Mode 2: Reorder List
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Exercise Area -->
+  <div id="exerciseContainer" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6">
+    <!-- Dynamic content rendered here -->
+  </div>
+
+  <!-- Action Footer & Feedback Panel -->
+  <div class="mt-5 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="px-3.5 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-800">
+          Score: <span id="scoreDisplay" class="text-indigo-600">0 / 0</span>
+        </div>
+        <span id="statusHint" class="text-xs sm:text-sm text-slate-500">Complete the exercise and click Check Answers.</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="toggleKeyBtn" onclick="toggleAnswerKey()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+          Show Answer Key
+        </button>
+        <button onclick="checkAnswers()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+          Check Answers
+        </button>
+      </div>
+    </div>
+
+    <!-- Instant Feedback Banner -->
+    <div id="feedbackBanner" class="hidden mt-4 p-4 rounded-xl border text-sm font-medium"></div>
+
+    <!-- Answer Key Reveal Box -->
+    <div id="answerKeyBox" class="hidden mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm"></div>
+  </div>
+</main>
+
+<footer class="max-w-6xl w-full mx-auto px-4 py-6 text-center text-xs text-slate-400">
+  Practice Reading&amp;Listening AA &bull; Interactive Aptis Advanced Exam Simulator
+</footer>
+
+<script>
+// ============================================================================
+// COMPLETE DATASET: READING & LISTENING APTIS ADVANCED
+// ============================================================================
+
+const DATA = {
+  READING: {
+    P1: [
+      {
+        title: "Part 1: Moving to another city to life",
+        boxes: [
+          { statement: '"I got an offer of an university…"', questions: ["Who feels more independent?", "Who regularly return to their previous homes?"] },
+          { statement: '"When I stopped working…"', questions: ["Who thought they had made the wrong decision?"] },
+          { statement: '"I grew up in a village…"', questions: ["Who settled in quickly after the move?", "Who moves due to professional reasons?"] },
+          { statement: '"My wife and I decided to…"', questions: ["Who found the experience of moving stressful?", "Who moves in short distances?"] }
+        ]
+      },
+      {
+        title: "Part 1: A new sport club in town",
+        boxes: [
+          { statement: 'Suli: "I enjoyed…"', questions: ["Who wishes to join a class for the elderly?", "Who wishes to exercise daily?"] },
+          { statement: 'Eva: My husband…', questions: ["Who worries about the traffic?"] },
+          { statement: 'Ari: A sport club…', questions: ["Who thinks exercise should start at a very young age?", "Who wants a facility for children?"] },
+          { statement: 'Moana: Some of my family…', questions: ["Who thinks the new sports center would benefit the entire town?", "Who hopes it will create new jobs?"] }
+        ]
+      },
+      {
+        title: "Part 1: Sports - Running",
+        boxes: [
+          { statement: 'I was in athletics team at school', questions: ["Who used to be competitive in sports?", "Who persuaded someone to take up running?"] },
+          { statement: 'I lived in a small', questions: ["Who should be careful with traffic?"] },
+          { statement: 'Most of my friends…', questions: ["Who was not always keen to take up running", "Who likes to compete with friends"] },
+          { statement: 'I used to belong', questions: ["Who prefers running alone?", "Who took up running to save money?"] }
+        ]
+      },
+      {
+        title: "Part 1: Difficulties travelling in local area",
+        boxes: [
+          { statement: 'A: Lack of transport…', questions: ["Who uses the car to go to work?"] },
+          { statement: 'B: I need my car…', questions: ["Who worries about their family member travelling alone?", "Who knew their idea would be too expensive?"] },
+          { statement: "C: I've had to stop…", questions: ["Who thought the central government should fund transport?", "Who said there are more people living locally now?"] },
+          { statement: "D: I've been studying for a business degree…", questions: ["Who doesn't know how to drive?", "Who thought their solution would be cheap?"] }
+        ]
+      },
+      {
+        title: "Part 1: Sport activities",
+        boxes: [
+          { statement: "Cooper: I've been playing football with my friends on the weekends and I've no plan to change", questions: ["Who thinks going to fitness centers is a waste of money?", "Who thinks exercise is a social activity?"] },
+          { statement: "Andrie: Going to the countryside on foot is one of my favorite activities", questions: ["Who goes for long-distance walks regularly?", "Who doesn't see the need to do any sports?"] },
+          { statement: "Lilyon: Being retired, I'm usually at home", questions: ["Who is thinking about starting cycling?", "Who thinks they are not doing enough to stay fit?"] },
+          { statement: "Violet: Out of all the sports,…", questions: ["Who has changed their exercising activity?"] }
+        ]
+      },
+      {
+        title: "Part 1: Homework",
+        boxes: [
+          { statement: "A: My daughter is given…", questions: ["Who feels happy with school homework arrangement?"] },
+          { statement: "B: My son's school reward…", questions: ["Who believes homework is essential for a good education?", "Who thinks students should study with each other while doing school work?"] },
+          { statement: "C: The amount of homework my son gets is outrageous…", questions: ["Who thinks school reduce the amount of homework?", "Who thinks children should enjoy themselves?"] },
+          { statement: "D: My son works hard…", questions: ["Who had high expectations for their child's school performance?", "Who helps their child with homework?"] }
+        ]
+      },
+      {
+        title: "Part 1: Meal",
+        boxes: [
+          { statement: "A: The school new menu is so much better", questions: ["Who has grateful parents for the new school decision", "Who would like healthier dinners at home?"] },
+          { statement: "B: The new menu at school isn't so bad", questions: ["Who wants more meals from different countries?", "Who thinks food tastes better at home?"] },
+          { statement: "C: When our international school…", questions: ["Who thinks the new meals promote healthy lifestyle?", "Who thinks their health improves?"] },
+          { statement: "D: I don't think there are many students…", questions: ["Who wants healthy drinks included in meals?"] }
+        ]
+      }
+    ],
+    P2: [
+      {
+        title: "1. Digital footprint",
+        items: [
+          "The information / data online",
+          "Showing lives to the world",
+          "Obtaining data and passing it on",
+          "using about 1 sale and selling another product",
+          "Understand group decisions through personal actions",
+          "Allowing data collection without realising it",
+          "How to maintain personal privacy"
+        ]
+      },
+      {
+        title: "2. Thesaurus",
+        items: [
+          "The original form of modern writing aid",
+          "The background of the author",
+          "How the book is structured",
+          "The author's global ambitions",
+          "The revolution of one aspect of the book",
+          "A potential risk of using the book",
+          "The idea behind the book isn't completely original"
+        ]
+      },
+      {
+        title: "3. The return of builder",
+        items: [
+          "Providing proof of live",
+          "unprotected from human interference",
+          "nature take the advantage of the situation",
+          "reassuring the concerned public",
+          "safeguarding animals from intervention",
+          "speculation on the origins",
+          "potential problems with interfering in nature"
+        ]
+      },
+      {
+        title: "4. Moon base",
+        items: [
+          "A new ambition for space exploration",
+          "Planning for the long stay",
+          "The need of providing essentials for living",
+          "A valuable source of power is already available",
+          "Positive results of an investigation",
+          "Trying to solve the problem of waste",
+          "Making the process even more efficient"
+        ]
+      },
+      {
+        title: "5. Fermat's Theorem",
+        items: [
+          "Keeping records of speculations",
+          "A problem gained reputation",
+          "Inspired by a difficult challenge",
+          "Success frustrated by something unforseen",
+          "A realization shows the way",
+          "Acknowledging complex developments",
+          "An eventual sign of recognition"
+        ]
+      },
+      {
+        title: "6. Dartmort",
+        items: [
+          "An unlikely attraction",
+          "Research into the distant past",
+          "Inspiring famous literature",
+          "Finding wealth in the rocks",
+          "Threats to natural diversity",
+          "A symbol of Dartmort",
+          "Taking on a demanding route"
+        ]
+      },
+      {
+        title: "7. Blockbuster movies",
+        items: [
+          "A historical change in the film industry",
+          "Making more than just a film",
+          "Why low-earning movies continue to be made",
+          "The most popular subjects of hit films",
+          "Recycling old stories for modern audiences",
+          "Changing people's viewing habit",
+          "Films that work best as social experience"
+        ]
+      },
+      {
+        title: "8. Family trends",
+        items: [
+          "Drawbacks of large and small families",
+          "Advantages of small families",
+          "Benefits of having brothers and sisters",
+          "Genetic Influences",
+          "Factors- having less children",
+          "Negative impact of have more one-child families",
+          "Manipulating the trend"
+        ]
+      },
+      {
+        title: "9. Gold",
+        items: [
+          "What makes Gold special?",
+          "Markets for Gold",
+          "Large quantities of Gold",
+          "Moving Gold around",
+          "Not always pure Gold",
+          "Practical applications of Gold",
+          "Running out of Gold"
+        ]
+      },
+      {
+        title: "10. Learn and Study with Dreams",
+        items: [
+          "Different ways to research about dreams",
+          "Understand about the hidden significance of dream",
+          "unreliable science",
+          "development in research methods",
+          "using sleep to improve memory",
+          "use sleep to solve real-life problems",
+          "influences the content of dream"
+        ]
+      },
+      {
+        title: "11. Electrionics vehicles",
+        items: [
+          "one fuel energy that dominate the modern world",
+          "a new technology that fails to compete",
+          "electrical vehicles overcome its previous limitations",
+          "the temporary growth of electrical vehicle technology",
+          "a renewed attention to electrical vehicle technology",
+          "electrical vehicles are always likely to succeed",
+          "a variety of electrical vehicles can be achieved"
+        ]
+      }
+    ],
+    P3: [
+      {
+        title: "1. Cloud seeding",
+        items: ["Cautious enthusiasm", "Uncertain situation", "Dynamic by nature", "Remain a mystery", "Further research"]
+      },
+      {
+        title: "2. Cave Art",
+        items: ["great interest", "particularly surprising", "accurate to dating", "not has been known", "take context into account"]
+      },
+      {
+        title: "3. Sleep",
+        items: ["basic survival instinct", "nightly precautions", "a degree of prejudice", "people's attitudes", "more productive"]
+      },
+      {
+        title: "4. Free play",
+        items: ["limited kinds", "unsurprising", "meet these criteria", "focus on achievement", "reliably measured"]
+      },
+      {
+        title: "5. Research skills",
+        items: ["remain subjective", "keep organised records", "get overwhelmed", "reach a conclusion", "make assumptions"]
+      },
+      {
+        title: "6. Bee numbers",
+        items: ["a crucial factor", "huge population losses", "cost increases", "address the problem", "exaggerated"]
+      },
+      {
+        title: "7. Train travel",
+        items: ["also carried people", "views on", "seen or heard", "for enjoyment", "dynamic settings/help industry flourish"]
+      },
+      {
+        title: "8. Craft in modern world",
+        items: ["useful or beautiful", "increasingly popular", "an old-fashioned profession", "keep the secrets", "limits the opportunities"]
+      },
+      {
+        title: "9. A weekly run in the park",
+        items: ["rapid growth", "competitive spirit", "increased publicity", "inclusive spirit", "slower participants"]
+      },
+      {
+        title: "10. Endangered languages",
+        items: ["decline", "age distribution", "stable state", "seemingly inevitable", "worth doing"]
+      },
+      {
+        title: "11. Bee dance",
+        items: ["Struggled to understand", "Certainly justified", "Utilise", "Reduction of food resources", "Help bee population"]
+      }
+    ],
+    P4: [
+      {
+        title: "1A. Robots in education",
+        items: ["considerable resistance", "may be exaggerated", "clearly essential", "interact socially", "working life", "technical errors"]
+      },
+      {
+        title: "1B. Teamwork",
+        items: ["largely unchallenged", "interactive", "a rethink", "truly democratic", "a compromised agreement", "time-consuming length"]
+      },
+      {
+        title: "2. The Hollow Earth",
+        items: ["much speculation", "widely mocked", "remained committed to", "an original idea", "a natural environment", "question science"]
+      },
+      {
+        title: "3. Eclipse chaser",
+        items: ["in a crowd", "certainty and doubt", "a disappointing experience", "continual anxiety", "change their beliefs", "a degree of mystery"]
+      },
+      {
+        title: "4. Limitations in the brain research",
+        items: ["number of subject", "funding", "potentially valuable", "a relatively new", "a growing trend", "emphasize"]
+      },
+      {
+        title: "5. Playwright Shakespeare",
+        items: ["contemporary evidence", "worth investigating", "an isolated case", "much speculation", "his personal life", "opposed to"]
+      },
+      {
+        title: "6. Alaskan permafrost",
+        items: ["some debate", "difficult to identify", "how to measure", "ground level", "average temperature", "variations of water flow"]
+      },
+      {
+        title: "7. Art market",
+        items: ["not an issue (not discounted)", "relatively large", "extremely controversial", "an influencer of taste", "prefer no to reveal", "a degree of risk"]
+      },
+      {
+        title: "8. Four day week",
+        items: ["perform better", "socially restrictive", "the opposite has happened", "has been questioned", "decline in quality", "the fragmented nature"]
+      },
+      {
+        title: "9. Australian poet",
+        items: ["immediately impressed by them", "mock the modern style", "an ironic twist in", "an influential critic", "damaged for a long time", "completely achieved its objective"]
+      },
+      {
+        title: "10. Archaeology",
+        items: ["decline in intellectual activity", "of poorer quality", "more sophisticated lifestyle", "extensively", "adjust their perceptions", "prompted further research"]
+      }
+    ]
+  },
+
+  LISTENING: {
+    C1_5: [
+      { q: "What is the man going to do in the evening?", a: "visit the street market", d: ["attend a classical concert", "have dinner with his manager", "pack for an early flight"] },
+      { q: "Why do the staff need to arrive on time tomorrow morning?", a: "to assist players", d: ["to clean the main hall", "to test the sound equipment", "to welcome guest speakers"] },
+      { q: "What problem does he have?", a: "He has a problem with a teacher", d: ["He missed his morning train", "He lost his library card", "He failed his driving test"] },
+      { q: "A man is talking about helping the environment. What advice does he give?", a: "try reusing the packaging", d: ["buy only organic vegetables", "stop using private vehicles", "plant trees in local parks"] },
+      { q: "What could they do to improve the course?", a: "have more lessons per week", d: ["reduce the tuition fees", "provide free textbooks", "invite guest lecturers"] },
+      { q: "The shop assistant is talking to a woman. Why does the woman want to refund her trousers?", a: "she finds cheaper pair", d: ["they are the wrong size", "the zip is broken", "she dislikes the colour"] },
+      { q: "What was the problem of people in the past?", a: "People did not know the problems", d: ["Technology was too expensive", "There were no public libraries", "Transport was unreliable"] },
+      { q: "What does she thinks is the most important?", a: "get a range of experiences", d: ["earn a high salary early", "stay in one company", "obtain a postgraduate degree"] },
+      { q: "listen to a tour guide. What advice did he give?", a: "Stayed at the busy roads", d: ["Take photographs near the river", "Buy souvenirs at the station", "Carry plenty of cash"] },
+      { q: "Why did she get scared?", a: "She almost fell into the water", d: ["She saw a wild animal", "She got lost in the dark", "Her boat started leaking"] },
+      { q: "What problem does the woma have with her phone?", a: "There is a mark on the phone", d: ["The battery drains too fast", "The speaker is not working", "She forgot her password"] },
+      { q: "Why does the critic think the game is going to be popular", a: "it is challenging", d: ["it has famous actors", "it is completely free", "it has simple controls"] },
+      { q: "A movie critic talks about a film on the radio. What opinion does she give about the film?", a: "The main actor is excellent", d: ["The plot is too predictable", "The soundtrack is disappointing", "The ending feels rushed"] },
+      { q: "A man asks a woman about a bank. What is the problem?", a: "the man use out of date map", d: ["the bank closed permanently", "the ATM is out of service", "he went to the wrong branch"] },
+      { q: "A woman phoned a shop. Why has not the order been delivered?", a: "they take to the wrong address", d: ["the item is out of stock", "the driver had an accident", "payment was not confirmed"] },
+      { q: "What made her start her business", a: "the encouragement of friends", d: ["a large bank loan", "losing her previous job", "inheriting a family shop"] },
+      { q: "What is the best result of cycling exercise", a: "Better concentration", d: ["Rapid weight loss", "Stronger upper body", "Lower blood pressure"] },
+      { q: "The largest flower collocation is", a: "the water feature area", d: ["near the main entrance", "beside the glasshouse", "behind the rose garden"] },
+      { q: "What did early people use wooden tools for?", a: "for defence", d: ["for building shelters", "for cooking meals", "for musical instruments"] },
+      { q: "Which object is the oldest?", a: "The cup", d: ["The silver coin", "The wooden bowl", "The bronze necklace"] },
+      { q: "Which job offers the best pay?", a: "law firm", d: ["publishing house", "marketing agency", "travel consultancy"] },
+      { q: "What is not included in the course fees?", a: "Field trips", d: ["Course handouts", "Library access", "Final exam registration"] },
+      { q: "The best thing about the restaurant is…", a: "The way it looks inside", d: ["The low menu prices", "The live music band", "The convenient parking"] },
+      { q: "What film does the man like most?", a: "Purple Sun", d: ["Silver Moon", "Silent River", "Golden Horizon"] },
+      { q: "Where will they meet?", a: "At the coffee shop", d: ["Outside the cinema", "At the train station", "In the shopping mall"] },
+      { q: "Which building won the award?", a: "museum", d: ["public library", "sports stadium", "concert hall"] },
+      { q: "Why this park is chosen by families?", a: "It is value for money", d: ["It has free parking", "It is open all night", "It offers free childcare"] },
+      { q: "A woman talked to a travel program. What is the restaurant that is the best value for money?", a: "The Raj", d: ["Blue Ocean", "The Golden Spoon", "Bella Italia"] },
+      { q: "A woman talks to a class about her childhood. What did she enjoy best when she was young?", a: "drawing", d: ["playing piano", "reading comics", "climbing trees"] },
+      { q: "Which airline has the most satisfactory service?", a: "north air", d: ["SkyLink", "Pacific Wings", "EuroJet"] },
+      { q: "A woman talked about the library. Why does she think the library has a continuous future?", a: "It is the storage of old documents", d: ["It provides free fast Wi-Fi", "It hosts weekly book clubs", "It has comfortable study rooms"] },
+      { q: "Teachers talk to young people about technology. What point did he make?", a: "The effect of technology is not clear", d: ["Technology harms exam results", "Students rely too much on tablets", "Online learning replaces classrooms"] },
+      { q: "What does the manager want to do?", a: "Ask people to work more hours", d: ["Hire three new assistants", "Close the office on Fridays", "Reduce staff break times"] },
+      { q: "What job has been the most well paid?", a: "Estate agent", d: ["Bank clerk", "Hotel manager", "Graphic designer"] },
+      { q: "The man talking about the environment. What is he worried about?", a: "the air quality", d: ["rising sea levels", "plastic in oceans", "noise from factories"] },
+      { q: "A man and a woman discussing the house they have seen. What is the most important to them?", a: "Number of bedrooms", d: ["Size of the garden", "Distance to the station", "Modern kitchen design"] },
+      { q: "What was the same between the two schools?", a: "the food", d: ["the school uniform", "the class sizes", "the sports facilities"] },
+      { q: "What does the woman not like about the film?", a: "the ending", d: ["the lead actress", "the special effects", "the background music"] },
+      { q: "The best thing about the holiday is", a: "the cost", d: ["the hotel pool", "the sunny weather", "the local cuisine"] },
+      { q: "What is the man's opinion about the film?", a: "It is exciting", d: ["It is too long", "It is confusing", "It is educational"] },
+      { q: "Why does he recommend the restaurant Blue Kitchen?", a: "It serves a special meal.", d: ["It has outdoor seating.", "It offers student discounts.", "It stays open until midnight."] },
+      { q: "Who gave him some useful advice?", a: "A librarian", d: ["A career advisor", "His former professor", "A local tour guide"] },
+      { q: "What appeals about her job?", a: "The mental challenge", d: ["The flexible schedule", "The international travel", "The generous bonus"] },
+      { q: "What surprised her about the restaurant?", a: "The size of the room", d: ["The speed of service", "The quiet atmosphere", "The affordable bill"] },
+      { q: "What activity is interesting for both adults and children?", a: "The boat tour", d: ["The pottery workshop", "The history lecture", "The mountain hike"] }
+    ],
+
+    C6_8: [
+      {
+        title: "1. Positive mental attitude",
+        questions: [
+          { q: "What does the speaker say about self-help books?", a: "They should be used with caution.", d: ["They are completely useless for everyone.", "They replace professional medical advice.", "They are only written for business leaders."] },
+          { q: "What does the speaker say about positive attitude overall?", a: "It is important for the mental well-being.", d: ["It guarantees instant financial success.", "It is impossible to maintain under stress.", "It ignores realistic life challenges."] }
+        ]
+      },
+      {
+        title: "2. A new movie",
+        questions: [
+          { q: "What does the speaker say about the style of filming?", a: "It is realistic", d: ["It relies heavily on computer graphics.", "It copies classic 1950s cinema.", "It feels overly theatrical and artificial."] },
+          { q: "What does the speaker say about the new movie?", a: "It deserves more popular success", d: ["It has received too much media hype.", "It will quickly be forgotten by audiences.", "It is only suitable for film critics."] }
+        ]
+      },
+      {
+        title: "3. Method for young children to fall asleep",
+        questions: [
+          { q: "What does the speaker say about the \"cry-it-out\" method?", a: "It is less effective than people think", d: ["It works best for all newborn babies.", "It causes permanent emotional damage.", "It was invented by modern pediatricians."] },
+          { q: "What does the speaker say about the parenting decisions overall?", a: "parents should base their decisions on evidence", d: ["parents should strictly follow family traditions.", "parents should copy celebrity advice.", "parents should avoid reading parenting guides."] }
+        ]
+      },
+      {
+        title: "4. Manager & employee",
+        questions: [
+          { q: "Why poor performing employees are bad for the company?", a: "they can decrease motivation", d: ["they demand higher annual salaries.", "they increase office electricity bills.", "they refuse to attend training sessions."] },
+          { q: "According to the speaker, what may cause an employee to perform poorly?", a: "Events outside works.", d: ["Lack of modern office software.", "Too many team-building meetings.", "Strict company dress codes."] }
+        ]
+      },
+      {
+        title: "5. Homework",
+        questions: [
+          { q: "Scientific studies suggest?", a: "It may not be as useful as people think", d: ["It doubles exam scores in primary school.", "It improves physical health in teenagers.", "It should be increased to three hours daily."] },
+          { q: "parent view?", a: "it is essential part of the educational experience", d: ["it wastes valuable family weekend time.", "it should be banned in all secondary schools.", "it creates unnecessary conflict with teachers."] }
+        ]
+      },
+      {
+        title: "6. Motivation",
+        questions: [
+          { q: "What does she think will motivate the professional?", a: "appeal to individual's preferences", d: ["offering identical bonuses to everyone.", "enforcing strict weekly deadlines.", "increasing competition among colleagues."] },
+          { q: "What are the driving forces behind people' motivation?", a: "they depend on personal / outlook of life", d: ["they are determined purely by income.", "they remain unchanged throughout adulthood.", "they come mainly from peer pressure."] }
+        ]
+      },
+      {
+        title: "7. Shareholder's meeting",
+        questions: [
+          { q: "What concern is raised at the shareholder's meeting?", a: "a competitor may offer products at a reduced price", d: ["raw material imports have been banned.", "the main factory needs immediate relocation.", "staff turnover has reached a record high."] },
+          { q: "When might customers switch suppliers?", a: "If they find somewhere more cost-efficient with incentives", d: ["If product packaging changes colour.", "If customer service moves online.", "If delivery takes one extra day."] }
+        ]
+      },
+      {
+        title: "8. Cinema",
+        questions: [
+          { q: "What is the impact on cinema?", a: "It will change the customer's experience", d: ["It will eliminate all independent theatres.", "It will make ticket prices drop sharply.", "It will stop directors making long films."] },
+          { q: "How does the speaker feel about the current state of the cinema?", a: "He is critical", d: ["He is deeply optimistic.", "He is completely indifferent.", "He is pleasantly surprised."] }
+        ]
+      },
+      {
+        title: "9. Number of tourists",
+        questions: [
+          { q: "Why has the number of tourists changed?", a: "Alternative locations are attracting tourists away from their area.", d: ["Local hotel taxes have doubled recently.", "Bad weather lasted throughout the summer.", "International flights to the region were cancelled."] },
+          { q: "What should the area do?", a: "It should build and focus on its existing strengths.", d: ["It should construct large theme parks.", "It should lower museum entry fees to zero.", "It should ban cruise ships from the harbour."] }
+        ]
+      },
+      {
+        title: "10. Reporter discuss about the band",
+        questions: [
+          { q: "Why did the band split?", a: "They no longer found new things in life.", d: ["They argued over concert ticket profits.", "Their lead singer moved to another country.", "Their record label cancelled their contract."] },
+          { q: "Why did the band recover?", a: "They need money for survival.", d: ["Fans started an online petition.", "They won a lifetime achievement award.", "They wanted to support a charity tour."] }
+        ]
+      },
+      {
+        title: "11. Local attractions",
+        questions: [
+          { q: "What structure’s relevance?", a: "It was intended for a work of art.", d: ["It served as an ancient defensive wall.", "It marked the boundary of two kingdoms.", "It was built to store winter grain."] },
+          { q: "How was the rock transported?", a: "It was broken and then transports.", d: ["It was floated down the river on rafts.", "It was rolled on wooden logs intact.", "It was carved directly on the mountain."] }
+        ]
+      },
+      {
+        title: "12. Commuting",
+        questions: [
+          { q: "What does the speaker think about commuting?", a: "It can be seen as an opportunity.", d: ["It is the worst part of modern employment.", "It should be counted as paid working hours.", "It causes irreversible stress for everyone."] },
+          { q: "How is the strategy done with commuting?", a: "Use commute to plan your schedule.", d: ["Sleep throughout the entire train journey.", "Listen to loud music to block out noise.", "Check social media to relax your mind."] }
+        ]
+      },
+      {
+        title: "13. Benefit of sports",
+        questions: [
+          { q: "What does the speaker express?", a: "parents does not fully appreciate the value of sports", d: ["schools spend too much money on stadiums.", "competitive sports cause too many injuries.", "teenagers prefer video games over athletics."] },
+          { q: "What are the benefits of sports in school?", a: "it establishes the positive patterns of behavior", d: ["it guarantees admission to top universities.", "it replaces the need for science classes.", "it reduces school uniform expenses."] }
+        ]
+      },
+      {
+        title: "14. Senior manager talking with junior manager",
+        questions: [
+          { q: "Why do men think poor performances are bad for business?", a: "Decrease motivation.", d: ["Increase recruitment advertising costs.", "Damage relationships with suppliers.", "Delay quarterly tax submissions."] },
+          { q: "What is the cause of poor performing work in employees?", a: "Events outside work.", d: ["Outdated computer monitors.", "Insufficient coffee breaks.", "Unclear job descriptions."] }
+        ]
+      },
+      {
+        title: "15. The minister talk about tourism of the area",
+        questions: [
+          { q: "What is the reason for the decline in the number of tourists?", a: "Alternative locations attracts the tourists away from the area.", d: ["The main highway has been closed for repairs.", "Local restaurants received poor hygiene ratings.", "Visa rules became stricter for foreign visitors."] },
+          { q: "How did the minister propose to solve it?", a: "Invest on and build existing strengths.", d: ["Subsidize airfares for weekend visitors.", "Build a new international airport.", "Launch a discount voucher scheme."] }
+        ]
+      },
+      {
+        title: "16. The effect of modern technology on cinema?",
+        questions: [
+          { q: "What is the effect of modern technology on cinema?", a: "It will change the customers’ experiences.", d: ["It will make human actors obsolete.", "It will shorten movies to under an hour.", "It will eliminate home streaming services."] },
+          { q: "What is the attitude of the author?", a: "Feel regretful", d: ["Feel enthusiastic", "Feel amused", "Feel relieved"] }
+        ]
+      },
+      {
+        title: "17. A man talk about social media",
+        questions: [
+          { q: "What is the main danger of social media?", a: "it interferes with the more meaning social interactions", d: ["it drains smartphone batteries rapidly.", "it spreads false weather forecasts.", "it reduces interest in international travel."] },
+          { q: "Why young people refuse to give up social media?", a: "because they suffer from social anxiety", d: ["because schools require accounts for homework.", "because they earn money from posting videos.", "because they dislike reading printed newspapers."] }
+        ]
+      },
+      {
+        title: "18. Fitness trackers",
+        questions: [
+          { q: "What is the main advantage of fitness trackers?", a: "Create motivation to keep exercising.", d: ["Diagnose serious heart conditions.", "Replace personal gym trainers.", "Calculate exact daily calorie intake."] },
+          { q: "Her opinion about the fitness tracker overall?", a: "The accuracy of the data provided is questionable / An essential item.", d: ["It is far too expensive for casual runners.", "It causes unnecessary worry about sleep.", "It is only useful for Olympic athletes."] }
+        ]
+      },
+      {
+        title: "19. TVs",
+        questions: [
+          { q: "What do the speakers think about TV in the golden age?", a: "The reputation about the quality is exaggerated / It is unfairly regarded by young people.", d: ["Every programme produced was a masterpiece.", "Colour broadcasting ruined classic drama.", "Actors were much better trained back then."] },
+          { q: "What do he think about the technology change being criticized?", a: "It represents the human reaction to change.", d: ["It proves modern TVs are poorly made.", "It shows viewers prefer black-and-white screens.", "It is caused by high subscription prices."] }
+        ]
+      },
+      {
+        title: "20. Zero-waste living",
+        questions: [
+          { q: "Why do some people avoid zero-waste living?", a: "It requires a lot of individual efforts.", d: ["Zero-waste shops are illegal in many cities.", "It increases household utility bills.", "It is only possible for rural farmers."] },
+          { q: "What is the man’s opinion?", a: "It made a revolutionary approach to living.", d: ["It is merely a temporary fashion trend.", "It has no measurable effect on landfills.", "It should be enforced by heavy fines."] }
+        ]
+      },
+      {
+        title: "21. Opinion about the new action film",
+        questions: [
+          { q: "What does she think about the main actor?", a: "He is convincing", d: ["He looks too old for the role.", "He lacks emotional depth.", "He overacts in dramatic scenes."] },
+          { q: "What is her opinion of the overall film?", a: "is depressing", d: ["is hilarious", "is uplifting", "is confusing"] }
+        ]
+      },
+      {
+        title: "22. Finding the 1st job",
+        questions: [
+          { q: "What is the mistake of people on job research?", a: "Have unrealistic expectation.", d: ["Apply to too many companies at once.", "Write overly short cover letters.", "Dress too formally for interviews."] },
+          { q: "What is the most important?", a: "Be determined.", d: ["Have family connections.", "Graduate with top honours.", "Accept the very first offer."] }
+        ]
+      },
+      {
+        title: "23. Local safety issues",
+        questions: [
+          { q: "Why are car parks so important?", a: "getting across the street would be safer", d: ["local shops will earn higher profits.", "parking fines will generate council revenue.", "traffic noise will disappear completely."] },
+          { q: "Why does the man want more swimming attendants?", a: "They wants to alert more people of unexpected danger.", d: ["They can teach free swimming lessons.", "They will keep the beach clean of litter.", "They can rent out surfing equipment."] }
+        ]
+      },
+      {
+        title: "24. Volunteer charity organisation",
+        questions: [
+          { q: "What is the main mission of this organisation?", a: "to teach people about organic farming method", d: ["to build wells in dry desert regions.", "to distribute imported food parcels.", "to fund agricultural machinery exports."] },
+          { q: "What makes this organisation different from similar ones?", a: "finance does not play a role", d: ["it only employs university professors.", "it operates exclusively in winter.", "it is managed by government ministers."] }
+        ]
+      },
+      {
+        title: "25. Future of the company",
+        questions: [
+          { q: "What does the woman say about why new companies fail?", a: "They do not invest enough in their staff.", d: ["They spend too much on digital marketing.", "They expand into foreign markets too late.", "They rent offices in expensive city centres."] },
+          { q: "What does the woman say about working from home?", a: "For some employees it can be a good choice.", d: ["It always reduces overall team productivity.", "It should be mandatory for all departments.", "It isolates managers from junior staff."] }
+        ]
+      },
+      {
+        title: "26. Crowdfunding",
+        questions: [
+          { q: "What is the appeal of crowdfunding?", a: "It is thought to be effective.", d: ["It guarantees zero financial risk.", "It requires no business plan at all.", "It is backed by national central banks."] },
+          { q: "What is overall speaker's opinion about crowdfunding?", a: "It has limited value.", d: ["It will completely replace traditional banking.", "It is the safest way to invest savings.", "It works best for large heavy industries."] }
+        ]
+      },
+      {
+        title: "27. New movie",
+        questions: [
+          { q: "What is the speaker's opinion of the movie?", a: "It accurately shows significant world events.", d: ["It distorts historical facts for drama.", "It focuses too narrowly on one family.", "It copies an earlier documentary."] },
+          { q: "What is the overall opinion of this movie?", a: "They are puzzled by the film’s meaning.", d: ["They consider it a lighthearted comedy.", "They feel inspired to study history.", "They think the sequel will be better."] }
+        ]
+      },
+      {
+        title: "28. A fantasy author",
+        questions: [
+          { q: "Why is she struggling with her next book?", a: "She has too many plot points to bring together.", d: ["Her publisher rejected her first draft.", "She has lost interest in fantasy fiction.", "She cannot decide on a title for the series."] },
+          { q: "What is the speaker’s opinion about fantasy books?", a: "It is challenging to create a believable fantasy world.", d: ["They are much easier to write than biographies.", "They appeal exclusively to young teenagers.", "They follow identical predictable formulas."] }
+        ]
+      },
+      {
+        title: "29. Women's football",
+        questions: [
+          { q: "Why does women’s football become more popular?", a: "Increased media coverage intensified people’s interest.", d: ["Ticket prices were reduced to free entry.", "Men's football leagues went on strike.", "New stadium rules favoured attacking play."] },
+          { q: "What does the speaker say about the future of women’s football?", a: "It will need a wider coverage.", d: ["It has already reached its peak audience.", "It should merge with men's competitions.", "It needs fewer international tournaments."] }
+        ]
+      },
+      {
+        title: "30. Green marketing campaign",
+        questions: [
+          { q: "What is the speaker’s opinion about the green marketing campaign?", a: "They have to be accepted by public to be successful.", d: ["They are always misleading to shoppers.", "They should be banned on television.", "They only work for luxury car brands."] },
+          { q: "What is the speaker’s attitude towards green consumerism?", a: "It does not set sense of emergency.", d: ["It has already solved climate change.", "It is too expensive for middle-class families.", "It is driven purely by government subsidies."] }
+        ]
+      }
+    ],
+
+    C6_MWB: [
+      {
+        title: "1. City Council’s proposal to limit the number of cars entering the city centre",
+        starter: "Man starts",
+        statements: [
+          { text: "The plan was unpopular to the city residents", ans: "Woman" },
+          { text: "Local people should be consulted more", ans: "Man" },
+          { text: "Most individuals prioritize personal convenience over environment", ans: "Woman" },
+          { text: "These measures should be taken earlier/sooner", ans: "Man" },
+          { text: "Campaign alone can change the person’s transportation choice", ans: "Woman" },
+          { text: "Local business will be negatively affected", ans: "Both" }
+        ]
+      },
+      {
+        title: "2. Importance of architecture",
+        starter: "Man first",
+        statements: [
+          { text: "Architecture should not be influenced by public opinion", ans: "Man" },
+          { text: "Negative public opinion towards some buildings is understandable", ans: "Man" },
+          { text: "Architecture is considered a respected profession", ans: "Woman" },
+          { text: "Architecture should be taught at schools", ans: "Both" },
+          { text: "You cannot fully appreciate architecture without studying it", ans: "Man" },
+          { text: "The influence of architecture on people is significant", ans: "Woman" }
+        ]
+      },
+      {
+        title: "3. Modern entertainment",
+        starter: "Woman starts",
+        statements: [
+          { text: "Age distinction is less applicable to modern entertainment", ans: "Woman" },
+          { text: "Modern entertainment makes people more discriminate", ans: "Woman" },
+          { text: "Entertainment activities has become overwhelming", ans: "Man" },
+          { text: "Ideas about entertainment has changed over time", ans: "Both" },
+          { text: "Technology will define modern entertainment in the future", ans: "Woman" },
+          { text: "Entertainment can have an educational purpose", ans: "Both" }
+        ]
+      },
+      {
+        title: "4. Large sport hosting events",
+        starter: "Man starts",
+        statements: [
+          { text: "Major sporting events create marketing opportunities", ans: "Man" },
+          { text: "Major sporting events promote a healthy lifestyle", ans: "Man" },
+          { text: "Major sporting events boost local economy", ans: "Both" },
+          { text: "Major sporting events disrupt local daily life", ans: "Both" },
+          { text: "Major sporting events depend on sponsorship", ans: "Woman" },
+          { text: "Major sporting events generate national enthusiasm", ans: "Man" }
+        ]
+      },
+      {
+        title: "5. Early education for kids",
+        starter: "Discussion",
+        statements: [
+          { text: "Developmental play helps the children", ans: "Both" },
+          { text: "Parents are unaware of latest development educational research", ans: "Man" },
+          { text: "Early education have negative impact", ans: "Woman" },
+          { text: "Starting school early have no advantage", ans: "Both" },
+          { text: "There is no perfect time to start school", ans: "Man" },
+          { text: "Government should invest in education financially", ans: "Man" }
+        ]
+      },
+      {
+        title: "6. Books and Reading",
+        starter: "Man starts",
+        statements: [
+          { text: "History has universal appeal", ans: "Man" },
+          { text: "Ebook will not replace paperbooks", ans: "Man" },
+          { text: "Fiction books can be as educated as non-fiction", ans: "Both" },
+          { text: "Modern non-fiction books are written like novels", ans: "Woman" },
+          { text: "Good TV programmes are as important as literature", ans: "Woman" },
+          { text: "People nowadays read fewer books", ans: "Woman" }
+        ]
+      },
+      {
+        title: "7. Useful of language translation software",
+        starter: "Man starts",
+        statements: [
+          { text: "Language translation software is perceived as unreliable", ans: "Man" },
+          { text: "Public material does not need to be perfectly written", ans: "Woman" },
+          { text: "Human translator cannot meet the demand from businesses", ans: "Woman" },
+          { text: "Bad translation can affect companies' sales", ans: "Both" },
+          { text: "Certain things cannot be translated by software", ans: "Man" },
+          { text: "Language translation software will never replace human translator", ans: "Man" }
+        ]
+      }
+    ],
+
+    C10_11: [
+      {
+        title: "1. Alia complains about parking",
+        questions: [
+          { q: "Alia...", a: "rarely go out in the evening / want to park outside", d: ["drives to work every morning", "prefers taking the underground train", "sold her car last winter"] },
+          { q: "Her husband...", a: "afraid of thief / works in an office", d: ["walks to the station daily", "is a traffic warden", "wants to buy a larger van"] }
+        ]
+      },
+      {
+        title: "2. The origins of the popular potato snacks",
+        questions: [
+          { q: "According to the story,…", a: "the restaurant owner became richer / the snacks has been improvised", d: ["the chef was fired immediately", "potatoes were imported from Asia", "customers refused to pay the bill"] },
+          { q: "The story of the snacks' origins", a: "has been used in marketing / be challenged by experts", d: ["was kept secret for two centuries", "is taught in culinary universities", "was proven false by tax records"] }
+        ]
+      },
+      {
+        title: "3. Unusual photos by the 2 young girls",
+        questions: [
+          { q: "Having taken the photos,…", a: "the 2 young english girls were surprised by the reaction / agreed to keep secret", d: ["they sold the camera to a museum", "they admitted it was a prank", "they moved to London immediately"] },
+          { q: "Having seen the photos,…", a: "expressed himself in prints / Doyle was skeptical", d: ["the police arrested the girls' father", "photographers praised the lighting", "the local newspaper refused to print them"] }
+        ]
+      },
+      {
+        title: "4. New boss",
+        questions: [
+          { q: "Becky thinks", a: "She had worked hard recently / Robert should take more responsibilities", d: ["the new boss is overly strict", "the company should hire more interns", "she deserves an immediate promotion"] },
+          { q: "Roberts", a: "is deliberately avoiding work / is going to give a presentation", d: ["has resigned from his position", "is travelling abroad on business", "completed the report ahead of schedule"] }
+        ]
+      },
+      {
+        title: "5. Mark Twain",
+        questions: [
+          { q: "What was Mark Twain’s attitude when he met his acquaintance?", a: "He claims poverty / With disguised pleasure", d: ["He was angry about a late train", "He boasted about his book royalties", "He failed to recognize his old friend"] },
+          { q: "What was the acquaintance’s reaction towards Mark Twain’s proposition?", a: "He thinks it was impractical / With reluctance", d: ["He eagerly accepted the offer", "He laughed and walked away", "He demanded half the ticket price"] }
+        ]
+      },
+      {
+        title: "6. Paul Revere",
+        questions: [
+          { q: "How did Paul Revere feel when he crossed the river in Boston?", a: "in need of transport / nervous", d: ["confident and relaxed", "angry at his companions", "exhausted from walking"] },
+          { q: "What were the effects of Paul Revere’s midnight ride?", a: "It inspired other participants / A feeling of achievement", d: ["It caused widespread panic in Boston", "It ended the conflict immediately", "It went unnoticed by local leaders"] }
+        ]
+      },
+      {
+        title: "7. Meeting Sabina",
+        questions: [
+          { q: "Before meeting Sabina", a: "he wanted an exciting life / he travelled for months", d: ["he worked in a quiet library", "he planned to open a bakery", "he disliked foreign languages"] },
+          { q: "After meeting Sabina", a: "he fell in love / he changed his plans", d: ["he returned to his hometown alone", "he became a professional photographer", "he lost interest in travelling"] }
+        ]
+      },
+      {
+        title: "8. Change job",
+        questions: [
+          { q: "The man is looking for", a: "more convenient hours of work / greater self-esteem at work", d: ["a job closer to the beach", "a position with zero teamwork", "a shorter daily commute by train"] },
+          { q: "Looking for a new job resulted in", a: "more responsibilities / improved training opportunities", d: ["a significant pay cut", "moving to a smaller town", "starting his own consultancy"] }
+        ]
+      },
+      {
+        title: "9. Albert Jonas reacts to catching no fish",
+        questions: [
+          { q: "Albert Jonas", a: "conceal his failure / with shame", d: ["blamed the broken fishing rod", "laughed openly with his neighbours", "decided never to fish again"] },
+          { q: "His wife", a: "congratulated him / with admiration", d: ["scolded him for wasting the day", "refused to cook dinner that night", "guessed the truth immediately"] }
+        ]
+      },
+      {
+        title: "10. What do we learn about the dog called Rufus?",
+        questions: [
+          { q: "About Rufus:", a: "It is a species of poodle / only Murchill can feed him (special diet)", d: ["It won first prize at a dog show", "It is afraid of loud thunderstorms", "It sleeps outside in the garden"] },
+          { q: "What’s Murchill’s reaction to the scene?", a: "He was worried about the dog / He covered the dogs’ eyes", d: ["He shouted at the photographers", "He took the dog to the vet", "He laughed at the dog's behaviour"] }
+        ]
+      },
+      {
+        title: "11. British writer",
+        questions: [
+          { q: "Daniel Swift", a: "Was dissatisfied with teaching / Follow his family’s advice", d: ["Published his first novel at eighteen", "Refused to leave his hometown", "Studied medicine before writing"] },
+          { q: "The voyage", a: "Fulfill his childhood dream / Was physically demanding", d: ["Was cancelled due to storms", "Lasted less than two weeks", "Inspired a series of paintings"] }
+        ]
+      },
+      {
+        title: "12. The biologist Charles Darwin",
+        questions: [
+          { q: "When chasing the bettles…", a: "discover a new species", d: ["he lost his collecting jar", "he fell into a muddy stream", "he abandoned his field notes"] },
+          { q: "The anecdote…", a: "provides an interesting insight / define science", d: ["proves he disliked outdoor fieldwork", "shows his rivalry with other biologists", "explains how he wrote his famous book"] }
+        ]
+      },
+      {
+        title: "13. A band",
+        questions: [
+          { q: "The band 'The marauders'", a: "is created as a joke / gain more following", d: ["formed at a classical conservatory", "broke up after their first concert", "refused to record in a studio"] },
+          { q: "The album", a: "is a surprising hit / is produced quickly", d: ["took five years to complete", "was banned from radio stations", "sold only a few hundred copies"] }
+        ]
+      },
+      {
+        title: "14. Robert",
+        questions: [
+          { q: "A sailor save drowning man", a: "Using his rowing skills / Feels embarrassed", d: ["Called the coastguard for help", "Swam two miles in rough seas", "Demanded a reward from the crowd"] },
+          { q: "Robert reaction to the incident", a: "By deciding to help / With philosophy comments", d: ["By filming the rescue on his phone", "By criticizing the swimmer's carelessness", "By walking away without speaking"] }
+        ]
+      },
+      {
+        title: "15. British writer Arthur Conan Doyle",
+        questions: [
+          { q: "What prompted the driver to identify his passenger?", a: "His belongings / To display his knowledge", d: ["A photograph in the morning paper", "The passenger's distinct Scottish accent", "A letter dropped on the cab floor"] },
+          { q: "How did Arthur Conan Doyle react to his driver’s behavior?", a: "He showed his appreciation / With surprise", d: ["He felt annoyed by the intrusion", "He denied his true identity", "He refused to pay the extra fare"] }
+        ]
+      },
+      {
+        title: "16. Anthropology",
+        questions: [
+          { q: "The speaker", a: "Thought science was funny / Was a solitary child", d: ["Grew up in a family of archaeologists", "Disliked reading adventure stories", "Wanted to become a professional athlete"] },
+          { q: "The parents’s speaker", a: "Misunderstanding her childhood interests / Assumes she would study medicine", d: ["Encouraged her to travel the world", "Bought her rare museum artifacts", "Opposed her going to university"] }
+        ]
+      },
+      {
+        title: "17. Television programme",
+        questions: [
+          { q: "The person behind the hoax report", a: "Was inspired by a childhood incident / Was successful in fooling everyone", d: ["Was fined by the broadcasting authority", "Admitted the joke during the live broadcast", "Copied the idea from a foreign channel"] },
+          { q: "The hoax report", a: "generates lots of enquiries / was the first of its kind", d: ["caused the programme to be cancelled", "was ignored by national newspapers", "aired late at night to few viewers"] }
+        ]
+      },
+      {
+        title: "18. An artist",
+        questions: [
+          { q: "Before the identity of the artist was revealed", a: "Nobody suspected the truth / All the paintings were sold", d: ["Critics dismissed the works as amateur", "The gallery closed due to low attendance", "Police investigated the studio for fraud"] },
+          { q: "After the identity of the artist was revealed", a: "Media interest increased / The public remained positive", d: ["Buyers demanded immediate refunds", "Museums removed the paintings from display", "The artist stopped painting permanently"] }
+        ]
+      }
+    ]
+  },
+
+  GRAMMAR: {
+    DE01: {
+      title: "ĐỀ 01 — Grammar & Vocabulary",
+      grammar: [
+        { q: "I live ___ a flat with my family.", a: "in", d: ["on", "at"] },
+        { q: "These girls are ___ noisy.", a: "rather", d: ["too much", "enough"] },
+        { q: "She was taken into the hospital, but was ___ discharged.", a: "subsequently", d: ["consequently", "eventually to"] },
+        { q: "Dairo ___ that movie 20 times. He loves it.", a: "has seen", d: ["saw", "is seeing"] },
+        { q: "I love ___ photographs on holiday.", a: "taking", d: ["doing", "making"] },
+        { q: "I will show ___ my photographs.", a: "them", d: ["their", "they"] },
+        { q: "There isn't light in the house, so they ___ be at home.", a: "can't", d: ["mustn't", "shouldn't"] },
+        { q: "He will __ by now – let’s call him.", a: "have arrived", d: ["arrive", "be arriving"] },
+        { q: "I agree with __ of your suggestions.", a: "both", d: ["either", "every"] },
+        { q: "We enjoy __ television.", a: "watching", d: ["to watch", "watch"] },
+        { q: "I’m sorry for what I did. I wish I __ at you.", a: "hadn’t shouted", d: ["wouldn’t shout", "didn’t shout"] },
+        { q: "I wish people __ more about the environment.", a: "cared", d: ["will care", "have cared"] },
+        { q: "The hospital is a __ large building.", a: "very", d: ["much", "many"] },
+        { q: "I was late, __ the fact that my car broke down.", a: "owing to", d: ["although", "despite of"] },
+        { q: "If I ___ late, my colleague will be very unhappy.", a: "am", d: ["would be", "were"] },
+        { q: "I hope ___ you next month.", a: "to see", d: ["seeing", "see"] },
+        { q: "If I ___ the answer, I would tell you, but I don’t.", a: "knew", d: ["know", "had known"] },
+        { q: "How much ___ that computer?", a: "is", d: ["does", "has"] },
+        { q: "They ___ for 5 hours.", a: "have been playing", d: ["played", "are playing"] },
+        { q: "When we were young, we ___ often play outdoors.", a: "would", d: ["will", "have"] },
+        { q: "There aren’t ___ chairs in the classroom.", a: "enough", d: ["too", "very"] },
+        { q: "We ___ finish the project on time.", a: "must", d: ["might to", "can to"] },
+        { q: "___ it was late, she continued to work.", a: "Even though", d: ["Despite", "Because"] },
+        { q: "That he didn't make any complaints at all ___ me.", a: "surprises", d: ["surprise", "surprised"] },
+        { q: "___ the fact that we were exhausted after the long walk, we couldn't give up.", a: "Despite", d: ["Although", "Even though"] }
+      ],
+      vocab: [
+        {
+          qNum: 26,
+          type: "dropdown_synonym",
+          instruction: "Choose the word from the dropdown that has the closest meaning to each word on the left.",
+          options: ["continue", "need", "raise", "give", "think", "refuse", "delay", "borrow"],
+          rows: [
+            { left: "proceed", ans: "continue" },
+            { left: "require", ans: "need" },
+            { left: "increase", ans: "raise" },
+            { left: "provide", ans: "give" },
+            { left: "reckon", ans: "think" }
+          ]
+        },
+        {
+          qNum: 27,
+          type: "dropdown_gap",
+          instruction: "Complete each sentence by selecting the correct word from the dropdown.",
+          options: ["gift", "bath", "pool", "spot", "fuel", "stamp", "roof", "plate"],
+          rows: [
+            { before: "I bought a small", after: "on my birthday.", ans: "gift" },
+            { before: "I cannot take a", after: "because the weather is too cold.", ans: "bath" },
+            { before: "a", after: "next to the garden", ans: "pool" },
+            { before: "I had a red", after: "on my face", ans: "spot" },
+            { before: "I provide", after: "for my car", ans: "fuel" }
+          ]
+        },
+        {
+          qNum: 28,
+          type: "dropdown_gap",
+          instruction: "Complete each sentence by selecting the correct word from the dropdown.",
+          options: ["author", "peak", "frost", "corridor", "bucket", "curtain", "tunnel", "ladder"],
+          rows: [
+            { before: "I buy my that book because I saw the book of my favorite", after: "", ans: "author" },
+            { before: "the", after: "of the mountain", ans: "peak" },
+            { before: "I open the window and then the cold", after: "came in", ans: "frost" },
+            { before: "The candidate walk along", after: "to enter the interview room", ans: "corridor" },
+            { before: "The cleaner filled the", after: "with water and clean the floor", ans: "bucket" }
+          ]
+        },
+        {
+          qNum: 29,
+          type: "word_pick",
+          instruction: "From the mixed word bank below, click to pick the 5 target words from this set (up to 5 selections).",
+          targets: ["reputation", "referee", "basket", "subsidy", "shore"],
+          distractors: ["courage", "harvest", "blanket", "whisper", "glacier", "lantern", "meadow", "anchor"]
+        },
+        {
+          qNum: 30,
+          type: "column_match",
+          instruction: "Match Column A with Column B: click an item on the left, then click its matching partner on the right.",
+          pairs: [
+            { left: "rival", right: "situation" },
+            { left: "spiral", right: "staircase" },
+            { left: "clockwise", right: "direction" },
+            { left: "congested", right: "roads" },
+            { left: "abstract", right: "ideas" }
+          ]
+        }
+      ]
+    },
+
+    DE02: {
+      title: "ĐỀ 02 — Grammar & Vocabulary",
+      grammar: [
+        { q: "Thomas is going ___ the shopping mall.", a: "to", d: ["at", "in"] },
+        { q: "How ___ milk do you need?", a: "much", d: ["many", "few"] },
+        { q: "What’s ___ name?", a: "your", d: ["you", "yours"] },
+        { q: "___?", a: "What time is it", d: ["How much time is it", "What is time"] },
+        { q: "I don’t have ___ money.", a: "any", d: ["some", "many"] },
+        { q: "___ the bad reviews it receives, many people still buy the book.", a: "In spite of", d: ["Although", "Because"] },
+        { q: "Your hair ___ be long if you do not cut it.", a: "will", d: ["would", "has"] },
+        { q: "___ John paid the rent in full every month, the landlord asked him to leave.", a: "Although", d: ["Despite", "In spite"] },
+        { q: "I ___ not want to go shopping tomorrow.", a: "might", d: ["must to", "am"] },
+        { q: "There are ___ birds in the cities now than there were in the past.", a: "fewer", d: ["less", "little"] },
+        { q: "There are ___ languages spoken in the world now than in the past.", a: "fewer", d: ["less", "few"] },
+        { q: "She has been working, and ___ that she takes a rest.", a: "after", d: ["before", "during"] },
+        { q: "If he ___ to the doctor, he would be feeling better now.", a: "had gone", d: ["would go", "went"] },
+        { q: "You ___ come all the way here.", a: "needn’t", d: ["must not", "don’t need"] },
+        { q: "We travelled ___ the way to the seaside.", a: "all", d: ["every", "whole of"] },
+        { q: "We ___ to be on time.", a: "ought", d: ["should to", "must to"] },
+        { q: "I ___ not want to go shopping tomorrow.", a: "might", d: ["will to", "can to"] },
+        { q: "She eats more ___ than I do.", a: "slowly", d: ["slow", "slowlier"] },
+        { q: "He walked ___ because he was late.", a: "quickly", d: ["quick", "more quick"] },
+        { q: "The room ___ to have more windows.", a: "ought", d: ["must", "should to"] },
+        { q: "She wanted to sit down because she ___ at work all day.", a: "had been standing", d: ["has stood", "was standing"] },
+        { q: "It ___ cold in the morning.", a: "will probably be", d: ["probably will being", "will be probably"] },
+        { q: "He was ___ to the airport by his friend.", a: "driven", d: ["drove", "driving"] },
+        { q: "The hospital ___ near the station.", a: "is being built", d: ["is building", "has been building"] },
+        { q: "To ___, I will give you a brief introduction to my presentation.", a: "begin", d: ["beginning", "began"] }
+      ],
+      vocab: [
+        {
+          qNum: 26,
+          type: "dropdown_synonym",
+          instruction: "Choose the word from the dropdown that matches each word on the left.",
+          options: ["simple", "present", "small", "certain", "often", "quite", "common", "rare", "strict", "heavy"],
+          rows: [
+            { left: "easy", ans: "simple" },
+            { left: "current", ans: "present" },
+            { left: "slight", ans: "small" },
+            { left: "sure", ans: "certain" },
+            { left: "usual", ans: "often" },
+            { left: "fair", ans: "quite" },
+            { left: "regular", ans: "common" }
+          ]
+        },
+        {
+          qNum: 27,
+          type: "column_match",
+          instruction: "Match each term in Column A with its definition in Column B.",
+          pairs: [
+            { left: "the champion", right: "a person who wins in a sport or competition" },
+            { left: "personality", right: "general character of person based on their behaviors" },
+            { left: "atmosphere", right: "the feeling of a place" },
+            { left: "motive", right: "the reason behind a thing" },
+            { left: "terrace", right: "the flat space built in front of a house" }
+          ]
+        },
+        {
+          qNum: 28,
+          type: "dropdown_gap",
+          instruction: "Complete each sentence by selecting the correct word from the dropdown.",
+          options: ["homework", "airport", "finger", "chicken", "camera", "station", "wallet", "mirror"],
+          rows: [
+            { before: "I need to do home English", after: "for tomorrow.", ans: "homework" },
+            { before: "He couldn’t go away because he didn’t go to the", after: "in time.", ans: "airport" },
+            { before: "Look! I cut my", after: "yesterday.", ans: "finger" },
+            { before: "The", after: "was awful, I cannot eat it.", ans: "chicken" },
+            { before: "I like your", after: "because it can take good photos.", ans: "camera" }
+          ]
+        },
+        {
+          qNum: 29,
+          type: "dropdown_gap",
+          instruction: "Complete each sentence by selecting the correct word from the dropdown.",
+          options: ["hesitates", "disturb", "grip", "convey", "boost", "abandon", "whisper", "wander"],
+          rows: [
+            { before: "He always", after: "before jumping into the pool.", ans: "hesitates" },
+            { before: "I hate when people", after: "my concentration.", ans: "disturb" },
+            { before: "Don’t", after: "his hand because it will cause more pain.", ans: "grip" },
+            { before: "He", after: "his ideas so that we can understand.", ans: "convey" },
+            { before: "he", after: "his income to save money.", ans: "boost" }
+          ]
+        },
+        {
+          qNum: 30,
+          type: "column_match",
+          instruction: "Match Column A with Column B to form compound nouns.",
+          pairs: [
+            { left: "tuition", right: "fees" },
+            { left: "crossword", right: "puzzle" },
+            { left: "snack", right: "bar" },
+            { left: "relay", right: "race" },
+            { left: "recreation", right: "ground" }
+          ]
+        }
+      ]
+    }
+  }
+};
+
+// ============================================================================
+// APPLICATION STATE
+// ============================================================================
+
+const SUB_PARTS = {
+  READING: [
+    { id: "P1", label: "Part 1 (Drag to Group)" },
+    { id: "P2", label: "Part 2 (Reorder)" },
+    { id: "P3", label: "Part 3 (Chain / Reorder)" },
+    { id: "P4", label: "Part 4 (Chain / Reorder)" }
+  ],
+  LISTENING: [
+    { id: "C1_5", label: "Part 1: C1-5 (45 MCQs)" },
+    { id: "C6_8", label: "Part 2: C6-8 (30 Topics)" },
+    { id: "C6_MWB", label: "Part 3: C6 (Man/Woman/Both)" },
+    { id: "C10_11", label: "Part 4: C10-11 (18 Topics)" }
+  ],
+  GRAMMAR: [
+    { id: "DE01_G", label: "ĐỀ 01 • Part 1: Grammar (1–25)" },
+    { id: "DE01_V", label: "ĐỀ 01 • Part 2: Vocabulary (26–30)" },
+    { id: "DE02_G", label: "ĐỀ 02 • Part 1: Grammar (1–25)" },
+    { id: "DE02_V", label: "ĐỀ 02 • Part 2: Vocabulary (26–30)" }
+  ]
+};
+
+let state = {
+  section: "READING",
+  part: "P1",
+  topicIdx: 0,
+  dualMode: "chain", // 'chain' | 'reorder'
+  // Part 1 state
+  p1Pool: [],
+  p1Assigned: [], // array of arrays per box
+  p1SelectedCard: null, // for click-to-assign accessibility
+  p1DraggedCard: null,
+  // Part 2 / Reorder state
+  reorderItems: [],
+  draggedIdx: null,
+  // Chain state (P3, P4)
+  chainBank: [],
+  chainSlots: [],
+  // Listening MCQs state
+  mcqQuestions: [], // [{ q, a, options: [...], selected: null }]
+  // Listening Man/Woman/Both state
+  mwbAnswers: [], // ['Man' | 'Woman' | 'Both' | null]
+  // Grammar Part 1 (1-25 single question per page) state
+  gramQuestions: [], // [{ q, a, options: [...], selected: null }]
+  gramPageIdx: 0,
+  gramShowSingleAns: false,
+  // Vocabulary Part 2 (26-30) state
+  vocabState: {}, // keyed by qNum
+  // Evaluation state
+  checked: false,
+  showKey: false
+};
+
+// ============================================================================
+// UTILITIES
+// ============================================================================
+
+function shuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  if (copy.length > 1 && copy.every((v, i) => v === arr[i])) {
+    [copy[0], copy[1]] = [copy[1], copy[0]];
+  }
+  return copy;
+}
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ============================================================================
+// NAVIGATION & INITIALIZATION
+// ============================================================================
+
+function switchSection(section) {
+  state.section = section;
+  state.part = SUB_PARTS[section][0].id;
+  state.topicIdx = 0;
+
+  const rBtn = document.getElementById("navReadingBtn");
+  const lBtn = document.getElementById("navListeningBtn");
+  const gBtn = document.getElementById("navGrammarBtn");
+
+  const activeClass = "px-4 py-1.5 rounded-lg text-sm font-bold tracking-wide transition bg-indigo-600 text-white shadow";
+  const inactiveClass = "px-4 py-1.5 rounded-lg text-sm font-bold tracking-wide transition text-slate-300 hover:bg-slate-700 hover:text-white";
+
+  rBtn.className = section === "READING" ? activeClass : inactiveClass;
+  lBtn.className = section === "LISTENING" ? activeClass : inactiveClass;
+  gBtn.className = section === "GRAMMAR" ? activeClass : inactiveClass;
+
+  renderSubNav();
+  populateTopicSelect();
+  initExercise();
+}
+
+function switchPart(partId) {
+  state.part = partId;
+  state.topicIdx = 0;
+  renderSubNav();
+  populateTopicSelect();
+  initExercise();
+}
+
+function renderSubNav() {
+  const container = document.getElementById("subNavContainer");
+  container.innerHTML = "";
+  SUB_PARTS[state.section].forEach(p => {
+    const active = p.id === state.part;
+    const btn = document.createElement("button");
+    btn.className = active
+      ? "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-slate-900 shadow-sm transition"
+      : "px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-700 hover:text-white transition";
+    btn.textContent = p.label;
+    btn.onclick = () => switchPart(p.id);
+    container.appendChild(btn);
+  });
+}
+
+function getTopicList() {
+  if (state.section === "READING") {
+    return DATA.READING[state.part];
+  }
+  if (state.section === "GRAMMAR") {
+    const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+    const isGrammarPart = state.part.endsWith("_G");
+    const examObj = DATA.GRAMMAR[examKey];
+    if (isGrammarPart) {
+      return [{ title: `${examKey}: Grammar Multiple Choice (Questions 1–25)` }];
+    }
+    return [{ title: `${examKey}: Vocabulary Tasks (Questions 26–30)` }];
+  }
+  if (state.part === "C1_5") {
+    // Group 45 questions into 9 sets of 5 questions each for clean navigation
+    const sets = [];
+    for (let i = 0; i < DATA.LISTENING.C1_5.length; i += 5) {
+      sets.push({
+        title: `Set ${Math.floor(i / 5) + 1}: Questions ${i + 1} – ${Math.min(i + 5, DATA.LISTENING.C1_5.length)}`,
+        items: DATA.LISTENING.C1_5.slice(i, i + 5),
+        startNum: i + 1
+      });
+    }
+    return sets;
+  }
+  return DATA.LISTENING[state.part];
+}
+
+function populateTopicSelect() {
+  const select = document.getElementById("topicSelect");
+  const list = getTopicList();
+  select.innerHTML = "";
+  list.forEach((item, idx) => {
+    const opt = document.createElement("option");
+    opt.value = idx;
+    opt.textContent = item.title;
+    select.appendChild(opt);
+  });
+  select.value = state.topicIdx;
+}
+
+function handleTopicChange(val) {
+  state.topicIdx = parseInt(val, 10);
+  initExercise();
+}
+
+function prevItem() {
+  if (state.section === "GRAMMAR" && state.part.endsWith("_G")) {
+    if (state.gramPageIdx > 0) {
+      state.gramPageIdx--;
+      state.gramShowSingleAns = false;
+      updateGrammarHeaderMeta();
+      renderExercise();
+    }
+    return;
+  }
+  const len = getTopicList().length;
+  state.topicIdx = (state.topicIdx - 1 + len) % len;
+  document.getElementById("topicSelect").value = state.topicIdx;
+  initExercise();
+}
+
+function nextItem() {
+  if (state.section === "GRAMMAR" && state.part.endsWith("_G")) {
+    if (state.gramPageIdx < state.gramQuestions.length - 1) {
+      state.gramPageIdx++;
+      state.gramShowSingleAns = false;
+      updateGrammarHeaderMeta();
+      renderExercise();
+    }
+    return;
+  }
+  const len = getTopicList().length;
+  state.topicIdx = (state.topicIdx + 1) % len;
+  document.getElementById("topicSelect").value = state.topicIdx;
+  initExercise();
+}
+
+function setDualMode(mode) {
+  state.dualMode = mode;
+  const cBtn = document.getElementById("modeChainBtn");
+  const rBtn = document.getElementById("modeReorderBtn");
+  if (mode === "chain") {
+    cBtn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm";
+    rBtn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+  } else {
+    rBtn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition bg-white text-indigo-700 shadow-sm";
+    cBtn.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition text-slate-600 hover:text-slate-900";
+  }
+  clearFeedback();
+  renderExercise();
+}
+
+function shuffleResetCurrent() {
+  initExercise();
+}
+
+function clearFeedback() {
+  state.checked = false;
+  state.showKey = false;
+  const fb = document.getElementById("feedbackBanner");
+  const ak = document.getElementById("answerKeyBox");
+  const toggleBtn = document.getElementById("toggleKeyBtn");
+  fb.classList.add("hidden");
+  ak.classList.add("hidden");
+  toggleBtn.textContent = "Show Answer Key";
+  document.getElementById("statusHint").textContent = "Complete the exercise and click Check Answers.";
+}
+
+// ============================================================================
+// EXERCISE INITIALIZATION
+// ============================================================================
+
+function initExercise() {
+  clearFeedback();
+  const list = getTopicList();
+  const current = list[state.topicIdx];
+
+  // Update Header Metadata
+  const partInfo = SUB_PARTS[state.section].find(p => p.id === state.part);
+  document.getElementById("partBadge").textContent = `${state.section} • ${partInfo.label.split("(")[0].trim()}`;
+  document.getElementById("counterBadge").textContent = `${state.part === "C1_5" ? "Set" : "Topic"} ${state.topicIdx + 1} / ${list.length}`;
+  document.getElementById("partHeading").textContent = current.title;
+
+  // Show/hide topic dropdown when in GRAMMAR section (uses sub-nav pills directly)
+  const topicWrapper = document.getElementById("topicSelectorWrapper");
+  if (state.section === "GRAMMAR") {
+    topicWrapper.classList.add("hidden");
+  } else {
+    topicWrapper.classList.remove("hidden");
+  }
+
+  // Toggle Dual Mode Bar (Reading P3 & P4 only)
+  const dualBar = document.getElementById("dualModeBar");
+  if (state.section === "READING" && (state.part === "P3" || state.part === "P4")) {
+    dualBar.classList.remove("hidden");
+  } else {
+    dualBar.classList.add("hidden");
+  }
+
+  // Initialize specific exercise data structures
+  if (state.section === "READING" && state.part === "P1") {
+    const allQuestions = [];
+    current.boxes.forEach((box, boxIdx) => {
+      box.questions.forEach(q => {
+        allQuestions.push({ text: q, correctBox: boxIdx });
+      });
+    });
+    state.p1Pool = shuffle(allQuestions);
+    state.p1Assigned = current.boxes.map(() => []);
+    state.p1SelectedCard = null;
+    updateScore(0, allQuestions.length);
+  } else if (state.section === "READING" && ["P2", "P3", "P4"].includes(state.part)) {
+    state.reorderItems = shuffle(current.items);
+    state.chainBank = shuffle(current.items);
+    state.chainSlots = new Array(current.items.length).fill(null);
+    updateScore(0, current.items.length);
+  } else if (state.section === "LISTENING" && state.part === "C1_5") {
+    state.mcqQuestions = current.items.map((item, idx) => ({
+      num: current.startNum + idx,
+      q: item.q,
+      a: item.a,
+      options: shuffle([item.a, ...item.d]),
+      selected: null
+    }));
+    updateScore(0, state.mcqQuestions.length);
+  } else if (state.section === "LISTENING" && (state.part === "C6_8" || state.part === "C10_11")) {
+    state.mcqQuestions = current.questions.map((item, idx) => ({
+      num: idx + 1,
+      q: item.q,
+      a: item.a,
+      options: shuffle([item.a, ...item.d]),
+      selected: null
+    }));
+    updateScore(0, state.mcqQuestions.length);
+  } else if (state.section === "LISTENING" && state.part === "C6_MWB") {
+    state.mwbAnswers = new Array(current.statements.length).fill(null);
+    updateScore(0, current.statements.length);
+  } else if (state.section === "GRAMMAR") {
+    const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+    const examObj = DATA.GRAMMAR[examKey];
+    if (state.part.endsWith("_G")) {
+      state.gramQuestions = examObj.grammar.map((item, idx) => ({
+        num: idx + 1,
+        q: item.q,
+        a: item.a,
+        options: shuffle([item.a, ...item.d]),
+        selected: null
+      }));
+      state.gramPageIdx = 0;
+      state.gramShowSingleAns = false;
+      updateGrammarHeaderMeta();
+      updateScore(0, state.gramQuestions.length);
+    } else {
+      // Initialize Vocabulary Q26-Q30 state
+      state.vocabState = {};
+      let totalItems = 0;
+      examObj.vocab.forEach(task => {
+        if (task.type === "dropdown_synonym" || task.type === "dropdown_gap") {
+          state.vocabState[task.qNum] = {
+            shuffledOptions: shuffle(task.options),
+            answers: new Array(task.rows.length).fill("")
+          };
+          totalItems += task.rows.length;
+        } else if (task.type === "word_pick") {
+          state.vocabState[task.qNum] = {
+            pool: shuffle([...task.targets, ...task.distractors]),
+            picked: []
+          };
+          totalItems += task.targets.length;
+        } else if (task.type === "column_match") {
+          state.vocabState[task.qNum] = {
+            rightOptions: shuffle(task.pairs.map(p => p.right)),
+            selectedLeft: null,
+            matches: {} // leftIdx -> rightText
+          };
+          totalItems += task.pairs.length;
+        }
+      });
+      document.getElementById("counterBadge").textContent = "Questions 26–30";
+      updateScore(0, totalItems);
+    }
+  }
+
+  renderExercise();
+}
+
+function updateGrammarHeaderMeta() {
+  document.getElementById("counterBadge").textContent = `Question ${state.gramPageIdx + 1} / ${state.gramQuestions.length}`;
+}
+
+function updateScore(correct, total) {
+  document.getElementById("scoreDisplay").textContent = `${correct} / ${total}`;
+}
+
+// ============================================================================
+// RENDERERS
+// ============================================================================
+
+function renderExercise() {
+  const container = document.getElementById("exerciseContainer");
+  if (state.section === "READING") {
+    if (state.part === "P1") renderReadingP1(container);
+    else if (state.part === "P2") renderReorderView(container);
+    else if (state.part === "P3" || state.part === "P4") {
+      if (state.dualMode === "chain") renderChainView(container);
+      else renderReorderView(container);
+    }
+  } else if (state.section === "LISTENING") {
+    if (state.part === "C6_MWB") renderListeningMWB(container);
+    else renderListeningMCQ(container);
+  } else if (state.section === "GRAMMAR") {
+    if (state.part.endsWith("_G")) renderGrammarSinglePage(container);
+    else renderVocabularyTasks(container);
+  }
+}
+
+// --- 1. READING PART 1: DRAG TO GROUP / CLICK TO ASSIGN ---
+function renderReadingP1(container) {
+  const current = getTopicList()[state.topicIdx];
+
+  let html = `
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <p class="text-sm text-slate-600">
+        <strong>Instructions:</strong> Drag each question card into the matching speaker/statement box below, or <strong>tap a question</strong> then <strong>tap a target box</strong>.
+      </p>
+      ${state.p1SelectedCard ? `<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 animate-pulse">Selected: "${escapeHTML(state.p1SelectedCard.text)}" — Tap a box to assign</span>` : ""}
+    </div>
+
+    <!-- Unassigned Question Bank -->
+    <div class="mb-6 p-4 rounded-xl bg-slate-50 border-2 border-dashed border-slate-300 drop-zone"
+         ondragover="event.preventDefault(); this.classList.add('drag-over')"
+         ondragleave="this.classList.remove('drag-over')"
+         ondrop="handleP1DropToPool(event)">
+      <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Question Cards (${state.p1Pool.length} remaining)</div>
+      <div class="flex flex-wrap gap-2.5 min-h-[44px]">
+  `;
+
+  if (state.p1Pool.length === 0) {
+    html += `<span class="text-xs text-slate-400 italic py-2">All questions have been placed into statement boxes.</span>`;
+  } else {
+    state.p1Pool.forEach((card, idx) => {
+      const isSelected = state.p1SelectedCard && state.p1SelectedCard.source === "pool" && state.p1SelectedCard.idx === idx;
+      html += `
+        <div draggable="true"
+             ondragstart="handleP1DragStart(event, 'pool', ${idx})"
+             ondragend="this.classList.remove('dragging')"
+             onclick="selectP1Card('pool', ${idx})"
+             class="drag-item cursor-pointer select-none px-3.5 py-2 rounded-xl text-sm font-medium bg-white border ${isSelected ? 'border-indigo-600 ring-2 ring-indigo-300 bg-indigo-50 text-indigo-900' : 'border-slate-300 text-slate-800 hover:border-indigo-400 shadow-xs'}">
+          ${escapeHTML(card.text)}
+        </div>
+      `;
+    });
+  }
+
+  html += `</div></div>`;
+
+  // Statement Buckets Grid
+  html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+
+  current.boxes.forEach((box, boxIdx) => {
+    const assignedCards = state.p1Assigned[boxIdx];
+    html += `
+      <div onclick="handleP1BoxClick(${boxIdx})"
+           ondragover="event.preventDefault(); this.classList.add('drag-over')"
+           ondragleave="this.classList.remove('drag-over')"
+           ondrop="handleP1DropToBox(event, ${boxIdx})"
+           class="drop-zone rounded-2xl border-2 ${state.p1SelectedCard ? 'border-indigo-300 hover:border-indigo-500 cursor-pointer' : 'border-slate-200'} bg-slate-50/60 p-4 flex flex-col justify-between transition">
+        <div>
+          <div class="flex items-start justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80">
+            <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${escapeHTML(box.statement)}</div>
+            <span class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-200/80 text-slate-700">${assignedCards.length} / ${box.questions.length}</span>
+          </div>
+
+          <div class="space-y-2 min-h-[72px]">
+    `;
+
+    if (assignedCards.length === 0) {
+      html += `<div class="h-16 rounded-xl border border-dashed border-slate-300 flex items-center justify-center text-xs text-slate-400">Drop or assign matching question(s) here</div>`;
+    } else {
+      assignedCards.forEach((card, cIdx) => {
+        let statusClasses = "bg-white border-slate-300 text-slate-800";
+        let badgeHtml = "";
+        if (state.checked) {
+          if (card.correctBox === boxIdx) {
+            statusClasses = "bg-emerald-50 border-emerald-500 text-emerald-900";
+            badgeHtml = `<span class="text-xs font-bold text-emerald-600 ml-2">&#10003;</span>`;
+          } else {
+            statusClasses = "bg-rose-50 border-rose-500 text-rose-900";
+            badgeHtml = `<span class="text-xs font-bold text-rose-600 ml-2">&#10007;</span>`;
+          }
+        }
+        html += `
+          <div draggable="true"
+               ondragstart="event.stopPropagation(); handleP1DragStart(event, ${boxIdx}, ${cIdx})"
+               onclick="event.stopPropagation(); selectP1Card(${boxIdx}, ${cIdx})"
+               class="drag-item flex items-center justify-between px-3 py-2 rounded-xl border text-sm font-medium shadow-xs ${statusClasses}">
+            <span>${escapeHTML(card.text)}${badgeHtml}</span>
+            <button onclick="event.stopPropagation(); returnP1CardToPool(${boxIdx}, ${cIdx})" class="ml-2 text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded" title="Remove back to pool">&times;</button>
+          </div>
+        `;
+      });
+    }
+
+    html += `</div></div></div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function handleP1DragStart(event, source, idx) {
+  state.p1DraggedCard = { source, idx };
+  event.target.classList.add("dragging");
+}
+
+function selectP1Card(source, idx) {
+  const card = source === "pool" ? state.p1Pool[idx] : state.p1Assigned[source][idx];
+  if (state.p1SelectedCard && state.p1SelectedCard.source === source && state.p1SelectedCard.idx === idx) {
+    state.p1SelectedCard = null;
+  } else {
+    state.p1SelectedCard = { source, idx, text: card.text };
+  }
+  renderExercise();
+}
+
+function moveP1Card(fromSource, fromIdx, toTarget) {
+  let card;
+  if (fromSource === "pool") {
+    card = state.p1Pool.splice(fromIdx, 1)[0];
+  } else {
+    card = state.p1Assigned[fromSource].splice(fromIdx, 1)[0];
+  }
+
+  if (toTarget === "pool") {
+    state.p1Pool.push(card);
+  } else {
+    state.p1Assigned[toTarget].push(card);
+  }
+  state.p1SelectedCard = null;
+  clearFeedback();
+  renderExercise();
+}
+
+function handleP1BoxClick(boxIdx) {
+  if (!state.p1SelectedCard) return;
+  if (state.p1SelectedCard.source === boxIdx) {
+    state.p1SelectedCard = null;
+    renderExercise();
+    return;
+  }
+  moveP1Card(state.p1SelectedCard.source, state.p1SelectedCard.idx, boxIdx);
+}
+
+function handleP1DropToBox(event, boxIdx) {
+  event.preventDefault();
+  event.currentTarget.classList.remove("drag-over");
+  if (!state.p1DraggedCard) return;
+  if (state.p1DraggedCard.source !== boxIdx) {
+    moveP1Card(state.p1DraggedCard.source, state.p1DraggedCard.idx, boxIdx);
+  }
+  state.p1DraggedCard = null;
+}
+
+function handleP1DropToPool(event) {
+  event.preventDefault();
+  event.currentTarget.classList.remove("drag-over");
+  if (!state.p1DraggedCard) return;
+  if (state.p1DraggedCard.source !== "pool") {
+    moveP1Card(state.p1DraggedCard.source, state.p1DraggedCard.idx, "pool");
+  }
+  state.p1DraggedCard = null;
+}
+
+function returnP1CardToPool(boxIdx, cardIdx) {
+  moveP1Card(boxIdx, cardIdx, "pool");
+}
+
+// --- 2. REORDER VIEW (PART 2, PART 3 MODE 2, PART 4 MODE 2) ---
+function renderReorderView(container) {
+  const current = getTopicList()[state.topicIdx];
+  const correctArr = current.items;
+
+  let html = `
+    <p class="text-sm text-slate-600 mb-4">
+      <strong>Instructions:</strong> Drag and drop the headings into the correct sequence from <strong>1</strong> to <strong>${correctArr.length}</strong>, or use the <strong>&uarr; / &darr;</strong> buttons.
+    </p>
+    <ul class="space-y-2.5">
+  `;
+
+  state.reorderItems.forEach((text, idx) => {
+    let rowClass = "bg-white border-slate-200 hover:border-indigo-300";
+    let numClass = "bg-slate-100 text-slate-700";
+    let statusIcon = "";
+
+    if (state.checked) {
+      if (text === correctArr[idx]) {
+        rowClass = "bg-emerald-50 border-emerald-500";
+        numClass = "bg-emerald-600 text-white";
+        statusIcon = `<span class="text-xs font-bold text-emerald-700 px-2 py-0.5 rounded bg-emerald-100">Correct</span>`;
+      } else {
+        rowClass = "bg-rose-50 border-rose-500";
+        numClass = "bg-rose-600 text-white";
+        statusIcon = `<span class="text-xs font-bold text-rose-700 px-2 py-0.5 rounded bg-rose-100">Wrong</span>`;
+      }
+    }
+
+    html += `
+      <li draggable="true"
+          ondragstart="state.draggedIdx = ${idx}; this.classList.add('dragging')"
+          ondragend="this.classList.remove('dragging')"
+          ondragover="event.preventDefault()"
+          ondrop="handleReorderDrop(${idx})"
+          class="drag-item flex items-center justify-between gap-3 p-3.5 rounded-xl border-2 cursor-grab select-none shadow-xs ${rowClass}">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${numClass}">${idx + 1}</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 break-words">${escapeHTML(text)}</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          ${statusIcon}
+          <button onclick="moveReorderItem(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-30 text-slate-700 font-bold text-sm" title="Move Up">&uarr;</button>
+          <button onclick="moveReorderItem(${idx}, 1)" ${idx === state.reorderItems.length - 1 ? "disabled" : ""} class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 disabled:opacity-30 text-slate-700 font-bold text-sm" title="Move Down">&darr;</button>
+        </div>
+      </li>
+    `;
+  });
+
+  html += `</ul>`;
+  container.innerHTML = html;
+}
+
+function handleReorderDrop(targetIdx) {
+  if (state.draggedIdx === null || state.draggedIdx === targetIdx) return;
+  const moved = state.reorderItems.splice(state.draggedIdx, 1)[0];
+  state.reorderItems.splice(targetIdx, 0, moved);
+  state.draggedIdx = null;
+  clearFeedback();
+  renderExercise();
+}
+
+function moveReorderItem(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= state.reorderItems.length) return;
+  [state.reorderItems[idx], state.reorderItems[target]] = [state.reorderItems[target], state.reorderItems[idx]];
+  clearFeedback();
+  renderExercise();
+}
+
+// --- 3. CHAIN VIEW (PART 3 MODE 1, PART 4 MODE 1) ---
+function renderChainView(container) {
+  const current = getTopicList()[state.topicIdx];
+  const correctArr = current.items;
+
+  let html = `
+    <p class="text-sm text-slate-600 mb-4">
+      <strong>Instructions:</strong> Click the phrases below in order to build the sequence <strong>1. .... - 2. .... - 3. ....</strong>. Click any filled slot to remove it.
+    </p>
+
+    <!-- Chain Sequence Preview Box -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 mb-5 flex flex-wrap items-center gap-2 min-h-[76px]">
+  `;
+
+  state.chainSlots.forEach((val, idx) => {
+    let slotClass = "bg-white border-slate-300 text-slate-400 border-dashed";
+    if (val !== null) {
+      slotClass = "bg-indigo-50 border-indigo-400 text-indigo-950 font-semibold cursor-pointer hover:bg-indigo-100";
+      if (state.checked) {
+        slotClass = val === correctArr[idx]
+          ? "bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold cursor-pointer"
+          : "bg-rose-50 border-rose-500 text-rose-900 font-semibold cursor-pointer";
+      }
+    }
+
+    html += `
+      <span ${val !== null ? `onclick="removeChainSlot(${idx})" title="Click to remove"` : ""}
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-sm transition ${slotClass}">
+        <span class="text-xs font-extrabold opacity-75">${idx + 1}.</span>
+        <span>${val !== null ? escapeHTML(val) : "......"}</span>
+      </span>
+    `;
+
+    if (idx < state.chainSlots.length - 1) {
+      html += `<span class="text-slate-400 font-bold">-</span>`;
+    }
+  });
+
+  html += `</div>`;
+
+  // Phrase Bank
+  html += `<div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Available Phrases:</div>`;
+  html += `<div class="flex flex-wrap gap-2.5">`;
+
+  state.chainBank.forEach((phrase, bIdx) => {
+    const used = state.chainSlots.includes(phrase);
+    html += `
+      <button onclick="pickChainPhrase(${bIdx})" ${used ? "disabled" : ""}
+              class="px-3.5 py-2 rounded-xl border text-sm font-medium transition ${used ? 'bg-slate-100 border-slate-200 text-slate-400 line-through cursor-not-allowed' : 'bg-white border-slate-300 text-slate-800 hover:border-indigo-500 hover:bg-indigo-50 shadow-xs'}">
+        ${escapeHTML(phrase)}
+      </button>
+    `;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function pickChainPhrase(bankIdx) {
+  const phrase = state.chainBank[bankIdx];
+  const emptyIdx = state.chainSlots.indexOf(null);
+  if (emptyIdx === -1) return;
+  state.chainSlots[emptyIdx] = phrase;
+  clearFeedback();
+  renderExercise();
+}
+
+function removeChainSlot(slotIdx) {
+  state.chainSlots[slotIdx] = null;
+  clearFeedback();
+  renderExercise();
+}
+
+// --- 4. LISTENING MCQ VIEW (C1-5, C6-8, C10-11) ---
+function renderListeningMCQ(container) {
+  const letters = ["A", "B", "C", "D"];
+  let html = `<div class="space-y-6">`;
+
+  state.mcqQuestions.forEach((item, qIdx) => {
+    html += `
+      <div class="p-4 sm:p-5 rounded-2xl bg-slate-50/70 border border-slate-200">
+        <div class="flex items-start gap-3 mb-3.5">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shrink-0">Q${item.num}</span>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">${escapeHTML(item.q)}</h3>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+    `;
+
+    item.options.forEach((optText, oIdx) => {
+      const isSelected = item.selected === optText;
+      let btnStyle = isSelected
+        ? "bg-indigo-50 border-indigo-600 text-indigo-950 ring-1 ring-indigo-600"
+        : "bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:bg-slate-50";
+      let letterStyle = isSelected
+        ? "bg-indigo-600 text-white"
+        : "bg-slate-100 text-slate-600";
+
+      if (state.checked) {
+        if (optText === item.a) {
+          btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500";
+          letterStyle = "bg-emerald-600 text-white";
+        } else if (isSelected && optText !== item.a) {
+          btnStyle = "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+          letterStyle = "bg-rose-600 text-white";
+        }
+      }
+
+      html += `
+        <button onclick="selectMCQOption(${qIdx}, ${oIdx})"
+                class="flex items-center gap-3 p-3 rounded-xl border text-left text-sm font-medium transition ${btnStyle}">
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${letterStyle}">${letters[oIdx]}</span>
+          <span class="leading-snug">${escapeHTML(optText)}</span>
+        </button>
+      `;
+    });
+
+    html += `</div></div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function selectMCQOption(qIdx, oIdx) {
+  state.mcqQuestions[qIdx].selected = state.mcqQuestions[qIdx].options[oIdx];
+  clearFeedback();
+  renderExercise();
+}
+
+// --- 5. LISTENING C6: MAN / WOMAN / BOTH ---
+function renderListeningMWB(container) {
+  const current = getTopicList()[state.topicIdx];
+  const choices = ["Man", "Woman", "Both"];
+
+  let html = `
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+      <p class="text-sm text-slate-600">Select who expresses each opinion: <strong>Man</strong>, <strong>Woman</strong>, or <strong>Both</strong>.</p>
+      <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">${escapeHTML(current.starter)}</span>
+    </div>
+    <div class="space-y-3">
+  `;
+
+  current.statements.forEach((st, idx) => {
+    const selected = state.mwbAnswers[idx];
+    let rowBorder = "border-slate-200 bg-white";
+    if (state.checked) {
+      rowBorder = selected === st.ans
+        ? "border-emerald-500 bg-emerald-50/50"
+        : "border-rose-500 bg-rose-50/50";
+    }
+
+    html += `
+      <div class="p-3.5 sm:p-4 rounded-xl border-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${rowBorder}">
+        <div class="flex items-start gap-2.5">
+          <span class="text-xs font-bold text-slate-400 mt-0.5">${idx + 1}.</span>
+          <span class="text-sm sm:text-base font-medium text-slate-800">${escapeHTML(st.text)}</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+    `;
+
+    choices.forEach(choice => {
+      const isChosen = selected === choice;
+      let pillClass = isChosen
+        ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
+        : "bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100";
+
+      if (state.checked) {
+        if (choice === st.ans) {
+          pillClass = "bg-emerald-600 text-white border-emerald-600";
+        } else if (isChosen && choice !== st.ans) {
+          pillClass = "bg-rose-600 text-white border-rose-600";
+        }
+      }
+
+      html += `
+        <button onclick="selectMWB(${idx}, '${choice}')"
+                class="px-3.5 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition ${pillClass}">
+          ${choice}
+        </button>
+      `;
+    });
+
+    html += `</div></div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function selectMWB(idx, choice) {
+  state.mwbAnswers[idx] = choice;
+  clearFeedback();
+  renderExercise();
+}
+
+// --- 6. GRAMMAR PART 1: SINGLE QUESTION PER PAGE (1-25) ---
+function renderGrammarSinglePage(container) {
+  const qItem = state.gramQuestions[state.gramPageIdx];
+  const letters = ["A", "B", "C"];
+  const answeredCount = state.gramQuestions.filter(x => x.selected !== null).length;
+
+  let html = `
+    <!-- Question Progress Grid (1 - 25) -->
+    <div class="mb-5 pb-4 border-b border-slate-100">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Question Navigator (${answeredCount} / ${state.gramQuestions.length} answered)</span>
+        <div class="flex items-center gap-3 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-600 inline-block"></span> Current</span>
+          <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-xs bg-indigo-100 border border-indigo-400 inline-block"></span> Answered</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-5 sm:grid-cols-13 md:flex md:flex-wrap gap-1.5">
+  `;
+
+  state.gramQuestions.forEach((item, idx) => {
+    const isCurrent = idx === state.gramPageIdx;
+    let pillStyle = "bg-white border-slate-200 text-slate-600 hover:border-indigo-400";
+
+    if (state.checked) {
+      if (item.selected === item.a) {
+        pillStyle = "bg-emerald-500 border-emerald-600 text-white font-bold";
+      } else {
+        pillStyle = "bg-rose-500 border-rose-600 text-white font-bold";
+      }
+    } else if (item.selected !== null) {
+      pillStyle = "bg-indigo-50 border-indigo-400 text-indigo-800 font-semibold";
+    }
+
+    if (isCurrent) {
+      pillStyle += " ring-2 ring-indigo-600 ring-offset-1 font-extrabold";
+    }
+
+    html += `
+      <button onclick="goToGrammarQuestion(${idx})"
+              class="w-8 h-8 rounded-lg border text-xs flex items-center justify-center transition ${pillStyle}">
+        ${idx + 1}
+      </button>
+    `;
+  });
+
+  html += `</div></div>`;
+
+  // Single Active Question Card
+  html += `
+    <div class="p-5 sm:p-7 rounded-2xl bg-slate-50/80 border border-slate-200">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold tracking-wide">
+          Question ${qItem.num} of ${state.gramQuestions.length}
+        </span>
+        <button onclick="toggleSingleGrammarAnswer()"
+                class="px-3 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
+          ${state.gramShowSingleAns ? "Hide Hint Answer" : "Check This Question"}
+        </button>
+      </div>
+
+      <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-relaxed">
+        ${escapeHTML(qItem.q)}
+      </h3>
+
+      <div class="space-y-3 max-w-2xl">
+  `;
+
+  qItem.options.forEach((optText, oIdx) => {
+    const isSelected = qItem.selected === optText;
+    const revealCorrect = state.checked || state.gramShowSingleAns;
+
+    let btnStyle = isSelected
+      ? "bg-indigo-50 border-indigo-600 text-indigo-950 ring-1 ring-indigo-600"
+      : "bg-white border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-slate-50";
+    let badgeStyle = isSelected
+      ? "bg-indigo-600 text-white"
+      : "bg-slate-100 text-slate-700";
+
+    if (revealCorrect) {
+      if (optText === qItem.a) {
+        btnStyle = "bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500";
+        badgeStyle = "bg-emerald-600 text-white";
+      } else if (isSelected && optText !== qItem.a) {
+        btnStyle = "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+        badgeStyle = "bg-rose-600 text-white";
+      }
+    }
+
+    html += `
+      <button onclick="selectGrammarOption(${oIdx})"
+              class="w-full flex items-center gap-3.5 p-3.5 sm:p-4 rounded-xl border-2 text-left text-base font-medium transition ${btnStyle}">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold shrink-0 ${badgeStyle}">
+          ${letters[oIdx]}
+        </span>
+        <span>${escapeHTML(optText)}</span>
+      </button>
+    `;
+  });
+
+  html += `</div>`;
+
+  // Bottom Page Navigation inside Question Card
+  html += `
+    <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between">
+      <button onclick="prevItem()" ${state.gramPageIdx === 0 ? "disabled" : ""}
+              class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 disabled:opacity-40 text-sm font-semibold text-slate-700 transition">
+        &larr; Previous Question
+      </button>
+      <span class="text-xs font-semibold text-slate-400">Page ${state.gramPageIdx + 1} / ${state.gramQuestions.length}</span>
+      <button onclick="nextItem()" ${state.gramPageIdx === state.gramQuestions.length - 1 ? "disabled" : ""}
+              class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-sm font-semibold text-white transition">
+        Next Question &rarr;
+      </button>
+    </div>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+function goToGrammarQuestion(idx) {
+  state.gramPageIdx = idx;
+  state.gramShowSingleAns = false;
+  updateGrammarHeaderMeta();
+  renderExercise();
+}
+
+function toggleSingleGrammarAnswer() {
+  state.gramShowSingleAns = !state.gramShowSingleAns;
+  renderExercise();
+}
+
+function selectGrammarOption(oIdx) {
+  const qItem = state.gramQuestions[state.gramPageIdx];
+  qItem.selected = qItem.options[oIdx];
+  // Update live count if already checked
+  if (state.checked) {
+    const correct = state.gramQuestions.filter(item => item.selected === item.a).length;
+    updateScore(correct, state.gramQuestions.length);
+  }
+  renderExercise();
+}
+
+// --- 7. VOCABULARY PART 2: QUESTIONS 26-30 ---
+function renderVocabularyTasks(container) {
+  const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+  const tasks = DATA.GRAMMAR[examKey].vocab;
+
+  let html = `<div class="space-y-8">`;
+
+  tasks.forEach(task => {
+    html += `
+      <div class="p-5 sm:p-6 rounded-2xl bg-slate-50/70 border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold uppercase tracking-wide">
+            Question ${task.qNum}
+          </span>
+          <span class="text-xs font-semibold text-slate-400 uppercase">
+            ${task.type === "word_pick" ? "Word Bank Pick-5" : task.type === "column_match" ? "Column Matching" : "Dropdown Selection"}
+          </span>
+        </div>
+        <p class="text-sm text-slate-600 mb-4 font-medium">${escapeHTML(task.instruction)}</p>
+    `;
+
+    if (task.type === "dropdown_synonym") {
+      const tState = state.vocabState[task.qNum];
+      html += `<div class="space-y-2.5 max-w-2xl">`;
+      task.rows.forEach((row, rIdx) => {
+        const chosen = tState.answers[rIdx];
+        let selectClass = "border-slate-300 bg-white text-slate-800";
+        let badge = "";
+        if (state.checked) {
+          if (chosen === row.ans) {
+            selectClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            badge = `<span class="text-xs font-bold text-emerald-600">&#10003;</span>`;
+          } else {
+            selectClass = "border-rose-500 bg-rose-50 text-rose-900 font-semibold";
+            badge = `<span class="text-xs font-bold text-rose-600">&#10007; (${escapeHTML(row.ans)})</span>`;
+          }
+        }
+        html += `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs font-bold text-slate-400">${rIdx + 1}.</span>
+              <span class="font-bold text-slate-900 text-sm sm:text-base">${escapeHTML(row.left)}</span>
+              <span class="text-slate-400 font-bold">=</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="handleVocabDropdown(${task.qNum}, ${rIdx}, this.value)"
+                      class="rounded-xl border-2 px-3 py-1.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 ${selectClass}">
+                <option value="">-- Select word --</option>
+                ${tState.shuffledOptions.map(opt => `<option value="${escapeHTML(opt)}" ${chosen === opt ? "selected" : ""}>${escapeHTML(opt)}</option>`).join("")}
+              </select>
+              ${badge}
+            </div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    } else if (task.type === "word_pick") {
+      const tState = state.vocabState[task.qNum];
+      const maxPick = task.targets.length;
+      html += `
+        <div class="mb-3 flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Selected: ${tState.picked.length} / ${maxPick} words</span>
+          ${tState.picked.length > 0 ? `<button onclick="clearVocabWordPick(${task.qNum})" class="text-xs font-semibold text-slate-500 hover:text-rose-600 underline">Clear selection</button>` : ""}
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+      `;
+      tState.pool.forEach(word => {
+        const isPicked = tState.picked.includes(word);
+        const isTarget = task.targets.includes(word);
+        let chipClass = isPicked
+          ? "bg-indigo-600 border-indigo-600 text-white shadow-xs"
+          : "bg-white border-slate-300 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50";
+        let badge = "";
+
+        if (state.checked) {
+          if (isPicked && isTarget) {
+            chipClass = "bg-emerald-600 border-emerald-600 text-white";
+            badge = ` <span class="ml-1 font-bold">&#10003;</span>`;
+          } else if (isPicked && !isTarget) {
+            chipClass = "bg-rose-600 border-rose-600 text-white";
+            badge = ` <span class="ml-1 font-bold">&#10007;</span>`;
+          } else if (!isPicked && isTarget) {
+            chipClass = "bg-amber-50 border-amber-500 text-amber-900 border-dashed";
+            badge = ` <span class="ml-1 text-xs font-bold">(Missed)</span>`;
+          } else {
+            chipClass = "bg-slate-100 border-slate-200 text-slate-400";
+          }
+        }
+
+        html += `
+          <button onclick="toggleVocabWordPick(${task.qNum}, '${escapeHTML(word).replace(/'/g, "\\'")}')"
+                  class="px-4 py-2 rounded-xl border-2 text-sm font-semibold transition ${chipClass}">
+            ${escapeHTML(word)}${badge}
+          </button>
+        `;
+      });
+      html += `</div>`;
+    } else if (task.type === "column_match") {
+      const tState = state.vocabState[task.qNum];
+      const matchedRightValues = Object.values(tState.matches);
+
+      html += `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Column A -->
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Column A (Click to select)</div>
+      `;
+
+      task.pairs.forEach((pair, lIdx) => {
+        const isSelected = tState.selectedLeft === lIdx;
+        const matchedRight = tState.matches[lIdx];
+        let cardClass = isSelected
+          ? "border-indigo-600 bg-indigo-50 ring-2 ring-indigo-300"
+          : matchedRight
+            ? "border-slate-300 bg-white"
+            : "border-slate-200 bg-white hover:border-indigo-300";
+
+        if (state.checked) {
+          if (matchedRight === pair.right) {
+            cardClass = "border-emerald-500 bg-emerald-50/70";
+          } else {
+            cardClass = "border-rose-500 bg-rose-50/70";
+          }
+        }
+
+        html += `
+          <div onclick="selectVocabMatchLeft(${task.qNum}, ${lIdx})"
+               class="p-3 rounded-xl border-2 cursor-pointer transition flex flex-col gap-1.5 ${cardClass}">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm sm:text-base">${lIdx + 1}. ${escapeHTML(pair.left)}</span>
+              ${matchedRight ? `<button onclick="event.stopPropagation(); unmatchVocabLeft(${task.qNum}, ${lIdx})" class="text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded" title="Clear match">&times;</button>` : ""}
+            </div>
+            ${matchedRight
+              ? `<div class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-100/80 text-indigo-900 flex items-center justify-between">
+                   <span>&rarr; ${escapeHTML(matchedRight)}</span>
+                   ${state.checked ? (matchedRight === pair.right ? `<span class="text-emerald-700 font-bold">&#10003;</span>` : `<span class="text-rose-700 font-bold">&#10007;</span>`) : ""}
+                 </div>`
+              : `<div class="text-xs text-slate-400 italic">Not matched yet</div>`
+            }
+          </div>
+        `;
+      });
+
+      html += `</div>`;
+
+      // Column B
+      html += `
+          <div class="space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Column B (Click to pair with selected)</div>
+      `;
+
+      tState.rightOptions.forEach((rightText) => {
+        const isUsed = matchedRightValues.includes(rightText);
+        const canClick = tState.selectedLeft !== null;
+        let rightClass = isUsed
+          ? "border-slate-200 bg-slate-100 text-slate-400"
+          : canClick
+            ? "border-indigo-300 bg-white text-slate-800 hover:border-indigo-600 hover:bg-indigo-50 cursor-pointer shadow-xs"
+            : "border-slate-200 bg-white text-slate-700 cursor-pointer";
+
+        html += `
+          <button onclick="selectVocabMatchRight(${task.qNum}, '${escapeHTML(rightText).replace(/'/g, "\\'")}')"
+                  class="w-full text-left p-3 rounded-xl border-2 text-sm font-medium transition ${rightClass}">
+            ${escapeHTML(rightText)}
+          </button>
+        `;
+      });
+
+      html += `</div></div>`;
+    }
+
+    html += `</div>`;
+  });
+
+  html += `</div>`;
+  container.innerHTML = html;
+}
+
+function handleVocabDropdown(qNum, rowIdx, val) {
+  state.vocabState[qNum].answers[rowIdx] = val;
+  clearFeedback();
+}
+
+function toggleVocabWordPick(qNum, word) {
+  const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+  const task = DATA.GRAMMAR[examKey].vocab.find(t => t.qNum === qNum);
+  const tState = state.vocabState[qNum];
+  const idx = tState.picked.indexOf(word);
+
+  if (idx !== -1) {
+    tState.picked.splice(idx, 1);
+  } else {
+    if (tState.picked.length >= task.targets.length) {
+      // Replace oldest selection if user clicks a 6th word
+      tState.picked.shift();
+    }
+    tState.picked.push(word);
+  }
+  clearFeedback();
+  renderExercise();
+}
+
+function clearVocabWordPick(qNum) {
+  state.vocabState[qNum].picked = [];
+  clearFeedback();
+  renderExercise();
+}
+
+function selectVocabMatchLeft(qNum, lIdx) {
+  const tState = state.vocabState[qNum];
+  tState.selectedLeft = tState.selectedLeft === lIdx ? null : lIdx;
+  renderExercise();
+}
+
+function selectVocabMatchRight(qNum, rightText) {
+  const tState = state.vocabState[qNum];
+  if (tState.selectedLeft === null) return;
+  // Remove rightText if already assigned to another left item
+  Object.keys(tState.matches).forEach(k => {
+    if (tState.matches[k] === rightText) delete tState.matches[k];
+  });
+  tState.matches[tState.selectedLeft] = rightText;
+  tState.selectedLeft = null;
+  clearFeedback();
+  renderExercise();
+}
+
+function unmatchVocabLeft(qNum, lIdx) {
+  delete state.vocabState[qNum].matches[lIdx];
+  clearFeedback();
+  renderExercise();
+}
+
+// ============================================================================
+// CHECK ANSWERS & ANSWER KEY TOGGLE
+// ============================================================================
+
+function checkAnswers() {
+  const current = getTopicList()[state.topicIdx];
+  let correct = 0;
+  let total = 0;
+
+  if (state.section === "READING" && state.part === "P1") {
+    current.boxes.forEach((box, boxIdx) => {
+      total += box.questions.length;
+      state.p1Assigned[boxIdx].forEach(card => {
+        if (card.correctBox === boxIdx) correct++;
+      });
+    });
+  } else if (state.section === "READING" && ["P2", "P3", "P4"].includes(state.part)) {
+    const correctArr = current.items;
+    total = correctArr.length;
+    if (state.part === "P2" || state.dualMode === "reorder") {
+      state.reorderItems.forEach((val, idx) => {
+        if (val === correctArr[idx]) correct++;
+      });
+    } else {
+      state.chainSlots.forEach((val, idx) => {
+        if (val === correctArr[idx]) correct++;
+      });
+    }
+  } else if (state.section === "LISTENING" && state.part === "C6_MWB") {
+    total = current.statements.length;
+    current.statements.forEach((st, idx) => {
+      if (state.mwbAnswers[idx] === st.ans) correct++;
+    });
+  } else if (state.section === "GRAMMAR") {
+    const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+    const examObj = DATA.GRAMMAR[examKey];
+    if (state.part.endsWith("_G")) {
+      total = state.gramQuestions.length;
+      state.gramQuestions.forEach(item => {
+        if (item.selected === item.a) correct++;
+      });
+    } else {
+      examObj.vocab.forEach(task => {
+        const tState = state.vocabState[task.qNum];
+        if (task.type === "dropdown_synonym" || task.type === "dropdown_gap") {
+          task.rows.forEach((row, rIdx) => {
+            total++;
+            if (tState.answers[rIdx] === row.ans) correct++;
+          });
+        } else if (task.type === "word_pick") {
+          task.targets.forEach(targetWord => {
+            total++;
+            if (tState.picked.includes(targetWord)) correct++;
+          });
+        } else if (task.type === "column_match") {
+          task.pairs.forEach((pair, lIdx) => {
+            total++;
+            if (tState.matches[lIdx] === pair.right) correct++;
+          });
+        }
+      });
+    }
+  } else {
+    total = state.mcqQuestions.length;
+    state.mcqQuestions.forEach(item => {
+      if (item.selected === item.a) correct++;
+    });
+  }
+
+  state.checked = true;
+  updateScore(correct, total);
+  renderExercise();
+
+  const fb = document.getElementById("feedbackBanner");
+  fb.classList.remove("hidden");
+  if (correct === total) {
+    fb.className = "mt-4 p-4 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-sm font-semibold";
+    fb.textContent = `Excellent! Perfect score: ${correct} / ${total} correct.`;
+  } else {
+    fb.className = "mt-4 p-4 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 text-sm font-semibold";
+    fb.textContent = `You scored ${correct} / ${total}. Review the highlighted green (correct) and red (incorrect) items above, or click "Show Answer Key".`;
+  }
+}
+
+function toggleAnswerKey() {
+  state.showKey = !state.showKey;
+  const box = document.getElementById("answerKeyBox");
+  const btn = document.getElementById("toggleKeyBtn");
+
+  if (!state.showKey) {
+    box.classList.add("hidden");
+    btn.textContent = "Show Answer Key";
+    return;
+  }
+
+  btn.textContent = "Hide Answer Key";
+  box.classList.remove("hidden");
+  const current = getTopicList()[state.topicIdx];
+
+  if (state.section === "READING" && state.part === "P1") {
+    let html = `<div class="font-bold text-slate-900 mb-2">Answer Key:</div><div class="grid grid-cols-1 md:grid-cols-2 gap-3">`;
+    current.boxes.forEach(b => {
+      html += `
+        <div class="p-3 rounded-lg bg-white border border-slate-200">
+          <div class="font-bold text-indigo-900 text-xs mb-1">${escapeHTML(b.statement)}</div>
+          <ul class="list-disc list-inside text-slate-700 text-xs space-y-0.5">
+            ${b.questions.map(q => `<li>${escapeHTML(q)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    });
+    html += `</div>`;
+    box.innerHTML = html;
+  } else if (state.section === "READING" && ["P2", "P3", "P4"].includes(state.part)) {
+    const items = current.items;
+    if ((state.part === "P3" || state.part === "P4") && state.dualMode === "chain") {
+      const chainText = items.map((it, i) => `<strong>${i + 1}.</strong> ${escapeHTML(it)}`).join(" &nbsp;-&nbsp; ");
+      box.innerHTML = `<div class="font-bold text-slate-900 mb-1.5">Answer Key (Chain Sequence):</div><div class="p-3 rounded-lg bg-white border border-slate-200 text-slate-800 leading-relaxed">${chainText}</div>`;
+    } else {
+      box.innerHTML = `
+        <div class="font-bold text-slate-900 mb-1.5">Answer Key (Correct Order):</div>
+        <ol class="list-decimal list-inside space-y-1 text-slate-800 bg-white p-3 rounded-lg border border-slate-200">
+          ${items.map(it => `<li>${escapeHTML(it)}</li>`).join("")}
+        </ol>
+      `;
+    }
+  } else if (state.section === "LISTENING" && state.part === "C6_MWB") {
+    box.innerHTML = `
+      <div class="font-bold text-slate-900 mb-1.5">Answer Key (${escapeHTML(current.starter)}):</div>
+      <ol class="list-decimal list-inside space-y-1 text-slate-800 bg-white p-3 rounded-lg border border-slate-200">
+        ${current.statements.map(s => `<li>${escapeHTML(s.text)} &mdash; <strong class="text-indigo-700">${escapeHTML(s.ans)}</strong></li>`).join("")}
+      </ol>
+    `;
+  } else if (state.section === "GRAMMAR") {
+    const examKey = state.part.startsWith("DE01") ? "DE01" : "DE02";
+    const examObj = DATA.GRAMMAR[examKey];
+    if (state.part.endsWith("_G")) {
+      box.innerHTML = `
+        <div class="font-bold text-slate-900 mb-2">${examKey} — Grammar Answer Key (Questions 1–25):</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 bg-white p-3 rounded-lg border border-slate-200 text-xs">
+          ${examObj.grammar.map((g, i) => `<div><strong class="text-indigo-700">${i + 1}.</strong> ${escapeHTML(g.q)} &rarr; <strong class="text-emerald-700">${escapeHTML(g.a)}</strong></div>`).join("")}
+        </div>
+      `;
+    } else {
+      let html = `<div class="font-bold text-slate-900 mb-2">${examKey} — Vocabulary Answer Key (Questions 26–30):</div><div class="space-y-3">`;
+      examObj.vocab.forEach(task => {
+        html += `<div class="bg-white p-3 rounded-lg border border-slate-200"><div class="font-bold text-indigo-800 text-xs mb-1">Question ${task.qNum}:</div>`;
+        if (task.type === "dropdown_synonym") {
+          html += `<div class="text-xs text-slate-700 space-y-0.5">${task.rows.map(r => `<div>${escapeHTML(r.left)} = <strong class="text-emerald-700">${escapeHTML(r.ans)}</strong></div>`).join("")}</div>`;
+        } else if (task.type === "dropdown_gap") {
+          html += `<ol class="list-decimal list-inside text-xs text-slate-700 space-y-0.5">${task.rows.map(r => `<li>${escapeHTML(r.before)} <strong class="text-emerald-700 underline">${escapeHTML(r.ans)}</strong> ${escapeHTML(r.after)}</li>`).join("")}</ol>`;
+        } else if (task.type === "word_pick") {
+          html += `<div class="flex flex-wrap gap-1.5 mt-1">${task.targets.map(w => `<span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-900 font-semibold text-xs">${escapeHTML(w)}</span>`).join("")}</div>`;
+        } else if (task.type === "column_match") {
+          html += `<div class="text-xs text-slate-700 space-y-0.5">${task.pairs.map(p => `<div><strong>${escapeHTML(p.left)}</strong> &harr; <span class="text-emerald-700 font-semibold">${escapeHTML(p.right)}</span></div>`).join("")}</div>`;
+        }
+        html += `</div>`;
+      });
+      html += `</div>`;
+      box.innerHTML = html;
+    }
+  } else {
+    box.innerHTML = `
+      <div class="font-bold text-slate-900 mb-1.5">Answer Key:</div>
+      <div class="space-y-1.5 bg-white p-3 rounded-lg border border-slate-200">
+        ${state.mcqQuestions.map(item => `<div><strong class="text-indigo-700">Q${item.num}:</strong> ${escapeHTML(item.q)} &rarr; <strong class="text-emerald-700">${escapeHTML(item.a)}</strong></div>`).join("")}
+      </div>
+    `;
+  }
+}
+
+// ============================================================================
+// STANDALONE HTML EXPORT (SHAREABLE OFFLINE FILE)
+// ============================================================================
+
+function downloadStandaloneHTML() {
+  const docContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const blob = new Blob([docContent], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "practice-reading-listening-aa.html";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Boot application
+switchSection("READING");
+</script>
+</body>
+</html>
